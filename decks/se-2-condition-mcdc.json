@@ -1,0 +1,664 @@
+{
+  "formatVersion": 1,
+  "id": "se-2-condition-mcdc",
+  "course": "Software Engineering VU (194.020)",
+  "title": "Exam practice 2: Condition + Branch coverage and MC/DC",
+  "description": "Exam-style tasks on C+B coverage calculations, truth tables, independence pairs and minimal MC/DC test suites.",
+  "language": "en",
+  "createdAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "lec4",
+      "title": "Lecture 4: Specification-based, boundary and control-flow (structural) testing",
+      "kind": "slides"
+    },
+    {
+      "id": "ex2",
+      "title": "Examples 2 (V&V, test levels, partitions, coverage)",
+      "kind": "other"
+    },
+    {
+      "id": "ue5",
+      "title": "Exercise sheet 5 (testing principles, testability, coverage, MC/DC)",
+      "kind": "other"
+    },
+    {
+      "id": "exam23",
+      "title": "Past exam Test 2 Group A, WS2023 (task styles only)",
+      "kind": "other"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "C+B counting",
+      "prompt": "boolean check(int a, int b, int c) {\n  if ((a > 0 || b > 0) && c == 0) {\n    return true;\n  }\n  return false;\n}\n\nHow many branches and condition values does the decision have?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2 branches and 6 condition values",
+          "correct": true,
+          "explanation": "One if gives a true and a false branch. Three conditions (a > 0, b > 0, c == 0) each have the values true and false: 3 x 2 = 6."
+        },
+        {
+          "id": "b",
+          "text": "2 branches and 3 condition values",
+          "correct": false,
+          "explanation": "Each condition contributes two values (true and false)."
+        },
+        {
+          "id": "c",
+          "text": "4 branches and 6 condition values",
+          "correct": false,
+          "explanation": "There is only one decision, so only 2 branches."
+        },
+        {
+          "id": "d",
+          "text": "2 branches and 8 condition values",
+          "correct": false,
+          "explanation": "8 is the number of rows of the truth table (2^3), not of condition values."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q02",
+      "topic": "C+B of one test",
+      "prompt": "boolean check(int a, int b, int c) {\n  if ((a > 0 || b > 0) && c == 0) {\n    return true;\n  }\n  return false;\n}\n\nWhat is the C+B coverage of the single test (a = -1, b = 2, c = 0)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "4/8 = 50%",
+          "correct": true,
+          "explanation": "Conditions: a > 0 false, b > 0 true, c == 0 true (3 values). Decision: (F || T) && T = true (1 branch). (3 + 1) / (6 + 2) = 4/8."
+        },
+        {
+          "id": "b",
+          "text": "3/8",
+          "correct": false,
+          "explanation": "Don't forget the branch that was taken."
+        },
+        {
+          "id": "c",
+          "text": "4/6",
+          "correct": false,
+          "explanation": "The denominator is branches + condition values = 2 + 6 = 8."
+        },
+        {
+          "id": "d",
+          "text": "100%",
+          "correct": false,
+          "explanation": "One test can only give each condition one value."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q03",
+      "topic": "C+B of one test",
+      "prompt": "For a decision with n conditions, what C+B coverage does any single test reach?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exactly (n + 1) / (2n + 2) = 50%",
+          "correct": true,
+          "explanation": "One test gives each of the n conditions one value and takes one of the 2 branches: (n + 1) / (2n + 2) = 1/2."
+        },
+        {
+          "id": "b",
+          "text": "It depends on which values the test picks",
+          "correct": false,
+          "explanation": "Each condition always gets exactly one value, whatever it is."
+        },
+        {
+          "id": "c",
+          "text": "1 / (2n + 2)",
+          "correct": false,
+          "explanation": "The n condition values count as well."
+        },
+        {
+          "id": "d",
+          "text": "Under 50% if short-circuit evaluation skips some conditions",
+          "correct": false,
+          "explanation": "In this course a condition value counts as covered if the test gives the condition that value, even if Java does not evaluate it."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "q04",
+      "topic": "Minimal C+B suites",
+      "prompt": "boolean check(int a, int b, int c) {\n  if ((a > 0 || b > 0) && c == 0) {\n    return true;\n  }\n  return false;\n}\n\nWhich two-test suites reach 100% C+B coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1, 1, 0) and (-1, -1, 1)",
+          "correct": true,
+          "explanation": "First: T, T, T -> decision true. Second: F, F, F -> decision false. All 6 values and both branches."
+        },
+        {
+          "id": "b",
+          "text": "(1, -1, 0) and (-1, 1, 1)",
+          "correct": true,
+          "explanation": "First: T, F, T -> true. Second: F, T, F -> false. Each condition flips, and both branches are taken."
+        },
+        {
+          "id": "c",
+          "text": "(1, 1, 0) and (1, -1, 1)",
+          "correct": false,
+          "explanation": "a > 0 is true in both tests, so 'a > 0 = false' is missing: 7/8."
+        },
+        {
+          "id": "d",
+          "text": "(1, -1, 1) and (1, 1, 1)",
+          "correct": false,
+          "explanation": "a > 0 is true in both tests, c == 0 is false in both, and the decision is false both times: only 5/8."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q05",
+      "topic": "C+B lecture example",
+      "prompt": "Decision: if (a && (b || c)), with boolean a, b, c.\nTests: (a=T, b=F, c=F) and (a=T, b=T, c=T).\nWhat is the C+B coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "7/8 (about 88%)",
+          "correct": true,
+          "explanation": "Branches: first test is false, second is true -> 2/2. Condition values: a only true (1), b both (2), c both (2) = 5/6. (2 + 5) / 8."
+        },
+        {
+          "id": "b",
+          "text": "8/8",
+          "correct": false,
+          "explanation": "a is never false."
+        },
+        {
+          "id": "c",
+          "text": "5/8",
+          "correct": false,
+          "explanation": "Both branches are covered: 2 + 5 = 7."
+        },
+        {
+          "id": "d",
+          "text": "6/8",
+          "correct": false,
+          "explanation": "b and c each take both values; only a = false is missing."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "lecture-example",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q06",
+      "topic": "C+B vs other criteria",
+      "prompt": "Which statements are true in general?",
+      "options": [
+        {
+          "id": "a",
+          "text": "100% C+B coverage implies 100% branch coverage",
+          "correct": true,
+          "explanation": "C+B explicitly requires both branches of every decision."
+        },
+        {
+          "id": "b",
+          "text": "100% condition coverage alone (every condition true and false) implies 100% branch coverage",
+          "correct": false,
+          "explanation": "For a && b, the tests (T, F) and (F, T) give each condition both values, but the decision is false both times."
+        },
+        {
+          "id": "c",
+          "text": "100% C+B coverage implies 100% path coverage",
+          "correct": false,
+          "explanation": "C+B looks at single decisions; paths combine decisions (and loops make them unbounded)."
+        },
+        {
+          "id": "d",
+          "text": "100% MC/DC implies 100% C+B coverage",
+          "correct": true,
+          "explanation": "Each independence pair gives its condition both values and flips the decision, so all condition values and both branches are covered."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "theory"
+      ]
+    },
+    {
+      "id": "q07",
+      "topic": "Independence pairs",
+      "prompt": "Decision: (A || B) && C\n\nRow  A B C | Decision\n 1   T T T |  T\n 2   T T F |  F\n 3   T F T |  T\n 4   T F F |  F\n 5   F T T |  T\n 6   F T F |  F\n 7   F F T |  F\n 8   F F F |  F\n\nWhich are independence pairs for condition A?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{3, 7}",
+          "correct": true,
+          "explanation": "Only A changes (B = F, C = T fixed) and the decision flips from T to F."
+        },
+        {
+          "id": "b",
+          "text": "{1, 5}",
+          "correct": false,
+          "explanation": "Only A changes, but the decision stays T (B is true, so B alone satisfies the OR)."
+        },
+        {
+          "id": "c",
+          "text": "{2, 6}",
+          "correct": false,
+          "explanation": "Decision is F in both (C is false)."
+        },
+        {
+          "id": "d",
+          "text": "{4, 8}",
+          "correct": false,
+          "explanation": "Decision is F in both."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q08",
+      "topic": "Independence pairs",
+      "prompt": "Decision: (A || B) && C\n\nRow  A B C | Decision\n 1   T T T |  T\n 2   T T F |  F\n 3   T F T |  T\n 4   T F F |  F\n 5   F T T |  T\n 6   F T F |  F\n 7   F F T |  F\n 8   F F F |  F\n\nWhich are independence pairs for condition C?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{1, 2}",
+          "correct": true,
+          "explanation": "Only C changes, decision T -> F."
+        },
+        {
+          "id": "b",
+          "text": "{3, 4}",
+          "correct": true,
+          "explanation": "Only C changes, decision T -> F."
+        },
+        {
+          "id": "c",
+          "text": "{5, 6}",
+          "correct": true,
+          "explanation": "Only C changes, decision T -> F."
+        },
+        {
+          "id": "d",
+          "text": "{7, 8}",
+          "correct": false,
+          "explanation": "A || B is false, so the decision is F regardless of C."
+        },
+        {
+          "id": "e",
+          "text": "{3, 7}",
+          "correct": false,
+          "explanation": "Here A changes, not C."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q09",
+      "topic": "Minimal MC/DC suite",
+      "prompt": "Decision: (A || B) && C\n\nRow  A B C | Decision\n 1   T T T |  T\n 2   T T F |  F\n 3   T F T |  T\n 4   T F F |  F\n 5   F T T |  T\n 6   F T F |  F\n 7   F F T |  F\n 8   F F F |  F\n\nIndependence pairs: A: {3,7}; B: {5,7}; C: {1,2}, {3,4}, {5,6}.\nWhich test sets are minimal MC/DC suites?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{3, 4, 5, 7}",
+          "correct": true,
+          "explanation": "Contains {3,7} for A, {5,7} for B and {3,4} for C, with 4 = n + 1 tests."
+        },
+        {
+          "id": "b",
+          "text": "{3, 5, 6, 7}",
+          "correct": true,
+          "explanation": "{3,7} for A, {5,7} for B, {5,6} for C: also 4 tests."
+        },
+        {
+          "id": "c",
+          "text": "{3, 5, 7}",
+          "correct": false,
+          "explanation": "No independence pair for C."
+        },
+        {
+          "id": "d",
+          "text": "{1, 2, 3, 7}",
+          "correct": false,
+          "explanation": "No independence pair for B ({5,7} is needed)."
+        },
+        {
+          "id": "e",
+          "text": "{1, 2, 3, 5, 7}",
+          "correct": false,
+          "explanation": "This does achieve MC/DC, but it has 5 tests, one more than needed, so it is not minimal (the exam deducts points for redundant tests)."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "Concrete inputs",
+      "prompt": "boolean check(int a, int b, int c) {\n  if ((a > 0 || b > 0) && c == 0) {\n    return true;\n  }\n  return false;\n}\n\nWhich input matches row 3 of the truth table (a > 0 = T, b > 0 = F, c == 0 = T)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a = 1, b = 0, c = 0",
+          "correct": true,
+          "explanation": "1 > 0 true, 0 > 0 false, 0 == 0 true."
+        },
+        {
+          "id": "b",
+          "text": "a = 1, b = -5, c = 0",
+          "correct": true,
+          "explanation": "Also T, F, T."
+        },
+        {
+          "id": "c",
+          "text": "a = 0, b = -1, c = 0",
+          "correct": false,
+          "explanation": "0 > 0 is false, so a > 0 is F."
+        },
+        {
+          "id": "d",
+          "text": "a = 2, b = -2, c = 2",
+          "correct": false,
+          "explanation": "c == 0 is false."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q11",
+      "topic": "Independence pairs",
+      "prompt": "int compute(int x, int y) {\n  if ((x > y && x > 0) || y == 5) return 0;\n  return 1;\n}\n\nRow  x>y x>0 y==5 | Decision\n 1    T   T   T   |  T\n 2    T   T   F   |  T\n 3    T   F   T   |  T\n 4    T   F   F   |  F\n 5    F   T   T   |  T\n 6    F   T   F   |  F\n 7    F   F   T   |  T\n 8    F   F   F   |  F\n\nWhich independence pairs exist?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x > y: {2, 6}",
+          "correct": true,
+          "explanation": "Only x > y changes and the decision flips T -> F."
+        },
+        {
+          "id": "b",
+          "text": "x > 0: {2, 4}",
+          "correct": true,
+          "explanation": "Only x > 0 changes and the decision flips T -> F."
+        },
+        {
+          "id": "c",
+          "text": "y == 5: {3, 4}, {5, 6}, {7, 8}",
+          "correct": true,
+          "explanation": "In these rows x > y && x > 0 is false, so y == 5 alone decides."
+        },
+        {
+          "id": "d",
+          "text": "x > y: {1, 5}",
+          "correct": false,
+          "explanation": "Decision is T in both rows (y == 5 is true)."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q12",
+      "topic": "Infeasible rows",
+      "prompt": "int compute(int x, int y) {\n  if ((x > y && x > 0) || y == 5) return 0;\n  return 1;\n}\n\nRow  x>y x>0 y==5 | Decision\n 1    T   T   T   |  T\n 2    T   T   F   |  T\n 3    T   F   T   |  T\n 4    T   F   F   |  F\n 5    F   T   T   |  T\n 6    F   T   F   |  F\n 7    F   F   T   |  T\n 8    F   F   F   |  F\n\nWhich rows can NOT be produced by any integer input?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Row 3 (x > y, x <= 0, y == 5)",
+          "correct": true,
+          "explanation": "y = 5 and x > y means x > 5, which contradicts x <= 0."
+        },
+        {
+          "id": "b",
+          "text": "Row 1 (x > y, x > 0, y == 5)",
+          "correct": false,
+          "explanation": "x = 6, y = 5 works."
+        },
+        {
+          "id": "c",
+          "text": "Row 7 (x <= y, x <= 0, y == 5)",
+          "correct": false,
+          "explanation": "x = 0, y = 5 works."
+        },
+        {
+          "id": "d",
+          "text": "Row 4 (x > y, x <= 0, y != 5)",
+          "correct": false,
+          "explanation": "x = -1, y = -2 works."
+        }
+      ],
+      "difficulty": "hard",
+      "explanation": "When picking a minimal MC/DC suite, avoid infeasible rows. Here {2, 4, 5, 6} works: it holds {2,6} for x > y, {2,4} for x > 0 and {5,6} for y == 5. The alternative {2, 3, 4, 6} needs the infeasible row 3.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q13",
+      "topic": "C+B of one test",
+      "prompt": "int compute(int x, int y) {\n  if ((x > y && x > 0) || y == 5) return 0;\n  return 1;\n}\n\nRow  x>y x>0 y==5 | Decision\n 1    T   T   T   |  T\n 2    T   T   F   |  T\n 3    T   F   T   |  T\n 4    T   F   F   |  F\n 5    F   T   T   |  T\n 6    F   T   F   |  F\n 7    F   F   T   |  T\n 8    F   F   F   |  F\n\nWhat does the test (x = 1, y = 2) cover?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Condition values: x > y = F, x > 0 = T, y == 5 = F; decision F",
+          "correct": true,
+          "explanation": "1 > 2 false, 1 > 0 true, 2 == 5 false; (F && T) || F = F."
+        },
+        {
+          "id": "b",
+          "text": "C+B coverage 4/8",
+          "correct": true,
+          "explanation": "3 condition values + 1 branch out of 6 + 2."
+        },
+        {
+          "id": "c",
+          "text": "Branches covered: 2",
+          "correct": false,
+          "explanation": "One test takes one branch."
+        },
+        {
+          "id": "d",
+          "text": "It is row 6 of the truth table",
+          "correct": true,
+          "explanation": "F, T, F."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q14",
+      "topic": "MC/DC theory",
+      "prompt": "Which statements about MC/DC are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each condition must be shown to independently affect the outcome of the decision",
+          "correct": true,
+          "explanation": "That is the 'modified condition' part: an independence pair per condition."
+        },
+        {
+          "id": "b",
+          "text": "It typically needs n + 1 tests for n conditions instead of 2^n",
+          "correct": true,
+          "explanation": "The lecture's rule of thumb (e.g. 4 tests for 3 conditions)."
+        },
+        {
+          "id": "c",
+          "text": "Like other criteria, you report it as a percentage, e.g. 70% MC/DC",
+          "correct": false,
+          "explanation": "The lecture treats MC/DC as either fully achieved or not."
+        },
+        {
+          "id": "d",
+          "text": "In an independence pair, the other conditions keep the same values and the decision outcome differs",
+          "correct": true,
+          "explanation": "Only the condition under study changes."
+        },
+        {
+          "id": "e",
+          "text": "It is required for safety-critical software such as flight software",
+          "correct": true,
+          "explanation": "Because it tests complex conditions thoroughly at moderate cost; for ordinary software the extra effort is usually not justified."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "theory"
+      ]
+    },
+    {
+      "id": "q15",
+      "topic": "Independence pairs",
+      "prompt": "Decision: a && (b || c). Truth table rows (a b c -> decision):\n1 TTT T, 2 TTF T, 3 TFT T, 4 TFF F, 5 FTT F, 6 FTF F, 7 FFT F, 8 FFF F.\nWhich test set achieves MC/DC with the minimal number of tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{2, 3, 4, 6}",
+          "correct": true,
+          "explanation": "a: {2,6}; b: {2,4}; c: {3,4}. 4 tests = n + 1."
+        },
+        {
+          "id": "b",
+          "text": "{1, 5, 2, 4}",
+          "correct": false,
+          "explanation": "a: {1,5} and b: {2,4}, but no pair for c (c needs {3,4})."
+        },
+        {
+          "id": "c",
+          "text": "{3, 4, 7}",
+          "correct": false,
+          "explanation": "Pairs for c ({3,4}) and a ({3,7}), but none for b."
+        },
+        {
+          "id": "d",
+          "text": "{2, 3, 4, 7}",
+          "correct": true,
+          "explanation": "a: {3,7}; b: {2,4}; c: {3,4}. Also 4 tests."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "lecture-example"
+      ]
+    },
+    {
+      "id": "q16",
+      "topic": "C+B vs MC/DC",
+      "prompt": "Which needs more tests for a decision with 3 conditions?",
+      "options": [
+        {
+          "id": "a",
+          "text": "MC/DC: typically 4 tests, while C+B can be reached with 2",
+          "correct": true,
+          "explanation": "C+B only needs every condition and the decision to take both values, which 2 well-chosen tests can do. MC/DC needs an independence pair per condition."
+        },
+        {
+          "id": "b",
+          "text": "C+B, because it counts more items",
+          "correct": false,
+          "explanation": "Counting more items does not mean more tests: 2 tests can cover all 8 items."
+        },
+        {
+          "id": "c",
+          "text": "They always need the same number",
+          "correct": false,
+          "explanation": "See the counts above."
+        },
+        {
+          "id": "d",
+          "text": "MC/DC always needs 2^n tests",
+          "correct": false,
+          "explanation": "That is exhaustive testing of all combinations."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "theory"
+      ]
+    }
+  ]
+}

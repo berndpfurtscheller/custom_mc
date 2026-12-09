@@ -1,0 +1,752 @@
+{
+  "formatVersion": 1,
+  "id": "se-1-controlflow-coverage",
+  "course": "Software Engineering VU (194.020)",
+  "title": "Exam practice 1: CFGs and control-flow coverage",
+  "description": "Exam-style tasks on basic blocks, CFGs, basic-block (statement), branch, path and loop coverage, plus how the criteria relate.",
+  "language": "en",
+  "createdAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "lec4",
+      "title": "Lecture 4: Specification-based, boundary and control-flow (structural) testing",
+      "kind": "slides"
+    },
+    {
+      "id": "ex2",
+      "title": "Examples 2 (V&V, test levels, partitions, coverage)",
+      "kind": "other"
+    },
+    {
+      "id": "ue5",
+      "title": "Exercise sheet 5 (testing principles, testability, coverage, MC/DC)",
+      "kind": "other"
+    },
+    {
+      "id": "exam23",
+      "title": "Past exam Test 2 Group A, WS2023 (task styles only)",
+      "kind": "other"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "CFG counting",
+      "prompt": "public int sumOdd(int n) {\n  int sum = 0;\n  int i = 1;\n  while (i <= n) {\n    if (i % 2 == 1) {\n      sum += i;\n    }\n    i++;\n  }\n  return sum;\n}\n\nCFG blocks: 1: sum = 0; i = 1;   2: b1 = i <= n;   3: b2 = i % 2 == 1;   4: sum += i;   5: i++;   6: return sum;\n\nHow many basic blocks and branches does the CFG have (not counting entry and exit)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 basic blocks, 4 branches",
+          "correct": true,
+          "explanation": "Blocks 1 to 6 as listed. Each of the two conditions (b1 loop guard, b2 if) has a true and a false edge, so 2 x 2 = 4 branches."
+        },
+        {
+          "id": "b",
+          "text": "5 basic blocks, 4 branches",
+          "correct": false,
+          "explanation": "Every condition is its own basic block, and the initialisation and the i++ are separate blocks too, so there are 6."
+        },
+        {
+          "id": "c",
+          "text": "6 basic blocks, 6 branches",
+          "correct": false,
+          "explanation": "Only edges leaving a condition block are branches (an edge is a branch if its source has another outgoing edge). Unconditional edges like 4 -> 5 or 5 -> 2 are not branches."
+        },
+        {
+          "id": "d",
+          "text": "7 basic blocks, 4 branches",
+          "correct": false,
+          "explanation": "Entry and exit are not counted. 'sum = 0; i = 1;' is one block because both always run together."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q02",
+      "topic": "Coverage of a single test",
+      "prompt": "public int sumOdd(int n) {\n  int sum = 0;\n  int i = 1;\n  while (i <= n) {\n    if (i % 2 == 1) {\n      sum += i;\n    }\n    i++;\n  }\n  return sum;\n}\n\nCFG blocks: 1: sum = 0; i = 1;   2: b1 = i <= n;   3: b2 = i % 2 == 1;   4: sum += i;   5: i++;   6: return sum;\n\nWhat does the single test n = 1 cover?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Basic-block coverage 6/6",
+          "correct": true,
+          "explanation": "i = 1: b1 true, b2 true (1 is odd), sum += 1, i++ -> i = 2, b1 false, return. All six blocks run."
+        },
+        {
+          "id": "b",
+          "text": "Branch coverage 3/4",
+          "correct": true,
+          "explanation": "Covered: b1, !b1, b2. The !b2 edge (an even i inside the loop) is never taken."
+        },
+        {
+          "id": "c",
+          "text": "Branch coverage 4/4",
+          "correct": false,
+          "explanation": "With n = 1 the loop body only sees i = 1, which is odd, so !b2 is missed."
+        },
+        {
+          "id": "d",
+          "text": "Basic-block coverage 5/6",
+          "correct": false,
+          "explanation": "No block is skipped: block 4 runs because i = 1 is odd."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q03",
+      "topic": "Designing tests",
+      "prompt": "public int sumOdd(int n) {\n  int sum = 0;\n  int i = 1;\n  while (i <= n) {\n    if (i % 2 == 1) {\n      sum += i;\n    }\n    i++;\n  }\n  return sum;\n}\n\nCFG blocks: 1: sum = 0; i = 1;   2: b1 = i <= n;   3: b2 = i % 2 == 1;   4: sum += i;   5: i++;   6: return sum;\n\nWhich single test reaches 100% basic-block coverage but NOT 100% branch coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "n = 1",
+          "correct": true,
+          "explanation": "Runs every block but never takes !b2 (no even i in the loop)."
+        },
+        {
+          "id": "b",
+          "text": "n = 0",
+          "correct": false,
+          "explanation": "The loop is never entered, so blocks 3, 4 and 5 are not covered."
+        },
+        {
+          "id": "c",
+          "text": "n = 2",
+          "correct": false,
+          "explanation": "i = 1 (odd) and i = 2 (even) take both b2 edges, so this already reaches 100% branch coverage."
+        },
+        {
+          "id": "d",
+          "text": "n = -5",
+          "correct": false,
+          "explanation": "Same as n = 0: the loop body never runs."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q04",
+      "topic": "Designing tests",
+      "prompt": "public int sumOdd(int n) {\n  int sum = 0;\n  int i = 1;\n  while (i <= n) {\n    if (i % 2 == 1) {\n      sum += i;\n    }\n    i++;\n  }\n  return sum;\n}\n\nCFG blocks: 1: sum = 0; i = 1;   2: b1 = i <= n;   3: b2 = i % 2 == 1;   4: sum += i;   5: i++;   6: return sum;\n\nWhich single tests reach 100% branch coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "n = 2",
+          "correct": true,
+          "explanation": "b1 true and false, b2 true (i = 1) and false (i = 2): all 4 branches."
+        },
+        {
+          "id": "b",
+          "text": "n = 7",
+          "correct": true,
+          "explanation": "Any n >= 2 visits both an odd and an even i, and the loop always exits."
+        },
+        {
+          "id": "c",
+          "text": "n = 1",
+          "correct": false,
+          "explanation": "Misses !b2."
+        },
+        {
+          "id": "d",
+          "text": "n = 0",
+          "correct": false,
+          "explanation": "Only !b1 is taken: 1/4 branches."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q05",
+      "topic": "Loop coverage",
+      "prompt": "public int sumOdd(int n) {\n  int sum = 0;\n  int i = 1;\n  while (i <= n) {\n    if (i % 2 == 1) {\n      sum += i;\n    }\n    i++;\n  }\n  return sum;\n}\n\nCFG blocks: 1: sum = 0; i = 1;   2: b1 = i <= n;   3: b2 = i % 2 == 1;   4: sum += i;   5: i++;   6: return sum;\n\nWhich test suites reach 100% loop coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{n = 0, n = 1, n = 2}",
+          "correct": true,
+          "explanation": "0 iterations (n = 0), exactly 1 (n = 1), more than 1 (n = 2): all three cases for the single loop."
+        },
+        {
+          "id": "b",
+          "text": "{n = -3, n = 1, n = 10}",
+          "correct": true,
+          "explanation": "-3 gives 0 iterations, 1 gives one, 10 gives many."
+        },
+        {
+          "id": "c",
+          "text": "{n = 1, n = 2}",
+          "correct": false,
+          "explanation": "The 0-iteration case is missing: 2/3 = 67% loop coverage."
+        },
+        {
+          "id": "d",
+          "text": "{n = 0, n = 3, n = 5}",
+          "correct": false,
+          "explanation": "No test runs the loop exactly once: 2/3."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "Loop coverage = (executed cases among 0, 1, >1 iterations) / (3 x number of loops). One test can only hit one case per loop, so one loop needs at least 3 tests.",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q06",
+      "topic": "Loop coverage",
+      "prompt": "A method has one loop. The test suite runs it with 1 iteration only. What is the loop coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1/3 (33%)",
+          "correct": true,
+          "explanation": "Loop coverage counts the cases 0, 1 and more than 1 iterations per loop: 1 of 3 cases."
+        },
+        {
+          "id": "b",
+          "text": "100%",
+          "correct": false,
+          "explanation": "That would need all three iteration cases."
+        },
+        {
+          "id": "c",
+          "text": "50%",
+          "correct": false,
+          "explanation": "The denominator is 3 per loop, not 2."
+        },
+        {
+          "id": "d",
+          "text": "0%",
+          "correct": false,
+          "explanation": "The 1-iteration case is covered."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q07",
+      "topic": "Coverage of a test suite",
+      "prompt": "int fee(int age, boolean member) {\n  int f = 10;                    // block 1\n  if (age < 12) {                // block 2 (b1)\n    f = 5;                       // block 3\n  }\n  if (member && f > 8) {         // block 4 (b2)\n    f = f - 2;                   // block 5\n  }\n  return f;                      // block 6\n}\n\nThe suite is T1 = (age 30, member false) and T2 = (age 5, member true). What does it cover?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Basic-block coverage 5/6",
+          "correct": true,
+          "explanation": "T1: 1, 2, 4, 6. T2: 1, 2, 3, 4, 6 (f = 5, so f > 8 is false). Block 5 never runs."
+        },
+        {
+          "id": "b",
+          "text": "Branch coverage 3/4",
+          "correct": true,
+          "explanation": "T1 takes !b1 and !b2, T2 takes b1 and !b2. The b2 edge is missing."
+        },
+        {
+          "id": "c",
+          "text": "Branch coverage 4/4",
+          "correct": false,
+          "explanation": "No test makes member && f > 8 true: T2 is a member but has f = 5."
+        },
+        {
+          "id": "d",
+          "text": "Adding (age 30, member true) gives 100% basic-block and branch coverage",
+          "correct": true,
+          "explanation": "f stays 10, member is true and 10 > 8, so b2 and block 5 are covered."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q08",
+      "topic": "Designing tests",
+      "prompt": "int firstNegative(int[] a) {\n  int i = 0;\n  while (i < a.length) {        // b1\n    if (a[i] < 0) {             // b2\n      return i;\n    }\n    i++;\n  }\n  return -1;\n}\n\nCan a single test reach 100% branch coverage of firstNegative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No: !b1 (leaving the loop normally) and b2 (returning from inside the loop) cannot both happen in one run",
+          "correct": true,
+          "explanation": "If b2 is ever true the method returns immediately, so the loop guard never becomes false. You need at least two tests, e.g. a = {1, -2} and a = {}."
+        },
+        {
+          "id": "b",
+          "text": "Yes, e.g. a = {1, -2}",
+          "correct": false,
+          "explanation": "That covers b1, b2 and !b2 but never !b1, because the method returns at index 1."
+        },
+        {
+          "id": "c",
+          "text": "Yes, e.g. a = {}",
+          "correct": false,
+          "explanation": "That only takes !b1."
+        },
+        {
+          "id": "d",
+          "text": "No, because 100% branch coverage is impossible whenever a method contains a loop",
+          "correct": false,
+          "explanation": "Loops are not the problem; it is the early return. Two tests are enough here."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q09",
+      "topic": "Path coverage",
+      "prompt": "int firstNegative(int[] a) {\n  int i = 0;\n  while (i < a.length) {        // b1\n    if (a[i] < 0) {             // b2\n      return i;\n    }\n    i++;\n  }\n  return -1;\n}\n\nWhat is true about path coverage for firstNegative?",
+      "options": [
+        {
+          "id": "a",
+          "text": "100% path coverage is not achievable, because the number of loop iterations depends on the input",
+          "correct": true,
+          "explanation": "Every extra iteration creates a new entry-to-exit path, so there are unboundedly many paths."
+        },
+        {
+          "id": "b",
+          "text": "Two tests achieve 100% path coverage",
+          "correct": false,
+          "explanation": "Two tests cover at most two of the infinitely many paths."
+        },
+        {
+          "id": "c",
+          "text": "Complete path coverage would imply complete branch coverage",
+          "correct": true,
+          "explanation": "Covering all paths covers every edge, so it subsumes branch and basic-block coverage."
+        },
+        {
+          "id": "d",
+          "text": "Path coverage is the most common criterion in industry",
+          "correct": false,
+          "explanation": "The lecture names branch coverage as the most widely used one."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q10",
+      "topic": "Path coverage",
+      "prompt": "A loop-free method consists of n independent if-statements in sequence (no else-parts, not nested):\nif (c1) {...}\nif (c2) {...}\n...\nif (cn) {...}\nWhat is the maximum number of branches and of entry-to-exit paths?",
+      "options": [
+        {
+          "id": "a",
+          "text": "2n branches and 2^n paths",
+          "correct": true,
+          "explanation": "Each if contributes a true and a false edge (2n branches). Each path picks one of 2 edges at each of the n ifs, so there are up to 2^n paths."
+        },
+        {
+          "id": "b",
+          "text": "2n branches and 2n paths",
+          "correct": false,
+          "explanation": "Paths multiply, they do not add."
+        },
+        {
+          "id": "c",
+          "text": "n branches and 2^n paths",
+          "correct": false,
+          "explanation": "Every condition has two outgoing branch edges."
+        },
+        {
+          "id": "d",
+          "text": "2^n branches and 2^n paths",
+          "correct": false,
+          "explanation": "Branches grow linearly."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "This is why path coverage explodes even without loops, while branch coverage stays cheap: two tests can cover all 2n branches.",
+      "source": {
+        "ref": "ex2"
+      }
+    },
+    {
+      "id": "q11",
+      "topic": "Branch vs path coverage",
+      "prompt": "int foo(boolean a, boolean b) {\n  int x = 1;\n  int y = 1;\n  if (a) x = 0; else y = 0;\n  if (b) return 5 / x; else return 5 / y;\n}\n\nThe tests (a = true, b = false) and (a = false, b = true) are run. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They reach 100% branch coverage",
+          "correct": true,
+          "explanation": "Both if-statements are taken in both directions."
+        },
+        {
+          "id": "b",
+          "text": "They reach 50% path coverage",
+          "correct": true,
+          "explanation": "There are 4 paths (TT, TF, FT, FF); 2 are covered."
+        },
+        {
+          "id": "c",
+          "text": "They detect the division-by-zero bug",
+          "correct": false,
+          "explanation": "T/F divides by y = 1 and F/T divides by x = 1. The crash needs a = b = true (5/x with x = 0) or a = b = false."
+        },
+        {
+          "id": "d",
+          "text": "Full path coverage (4 tests) would detect the bug",
+          "correct": true,
+          "explanation": "The paths TT and FF both divide by zero."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "lecture-example"
+      ]
+    },
+    {
+      "id": "q12",
+      "topic": "Criteria subsumption",
+      "prompt": "Which statements about control-flow criteria are true in general?",
+      "options": [
+        {
+          "id": "a",
+          "text": "100% branch coverage implies 100% basic-block coverage",
+          "correct": true,
+          "explanation": "Every reachable block is the target of some edge from entry or from a branch; if every branch is taken, every block runs (given at least one test)."
+        },
+        {
+          "id": "b",
+          "text": "n% branch coverage implies at least n% basic-block coverage",
+          "correct": false,
+          "explanation": "Only the 100% case holds. Counterexample: a branch leading to one tiny block vs a branch leading to many statements; covering half the branches can cover far less than half the statements."
+        },
+        {
+          "id": "c",
+          "text": "100% basic-block coverage implies 100% branch coverage",
+          "correct": false,
+          "explanation": "An if without else: one test that enters the if runs every block but never takes the false edge."
+        },
+        {
+          "id": "d",
+          "text": "100% path coverage implies 100% branch coverage",
+          "correct": true,
+          "explanation": "All paths contain all edges."
+        },
+        {
+          "id": "e",
+          "text": "100% branch coverage implies 100% path coverage",
+          "correct": false,
+          "explanation": "See foo(a, b): 2 tests cover all branches but only 2 of 4 paths."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "theory"
+      ]
+    },
+    {
+      "id": "q13",
+      "topic": "Basic blocks",
+      "prompt": "Which statements describe a basic block as defined in the lecture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It has exactly one entry point: no instruction inside it is a jump target",
+          "correct": true,
+          "explanation": "Part of the definition."
+        },
+        {
+          "id": "b",
+          "text": "It has exactly one exit point: only its last instruction can transfer control to another block",
+          "correct": true,
+          "explanation": "Part of the definition."
+        },
+        {
+          "id": "c",
+          "text": "When its first instruction runs, all its instructions run once",
+          "correct": true,
+          "explanation": "That is the practical consequence of one entry and one exit."
+        },
+        {
+          "id": "d",
+          "text": "A condition such as (a || b) is split into one block per sub-condition",
+          "correct": false,
+          "explanation": "In the lecture's CFGs a whole condition, even with && or ||, forms one block (that is why condition-level criteria exist)."
+        },
+        {
+          "id": "e",
+          "text": "Entry and exit nodes count as basic blocks for coverage",
+          "correct": false,
+          "explanation": "They are helper nodes and are not counted."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q14",
+      "topic": "Branches",
+      "prompt": "When is an edge (m, n, c) of a CFG a branch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When there is another edge (m, n', c') leaving the same node with n' different from n",
+          "correct": true,
+          "explanation": "That is the lecture's definition."
+        },
+        {
+          "id": "b",
+          "text": "Whenever the edge has a condition label",
+          "correct": false,
+          "explanation": "It is about the source node having more than one successor."
+        },
+        {
+          "id": "c",
+          "text": "Every edge of the CFG is a branch",
+          "correct": false,
+          "explanation": "Edges like 'sum += i' -> 'i++' are unconditional and are not branches."
+        },
+        {
+          "id": "d",
+          "text": "If a CFG has no branches, branch coverage is defined as 100%",
+          "correct": true,
+          "explanation": "By definition, to avoid dividing by zero."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q15",
+      "topic": "Coverage and bug detection",
+      "prompt": "boolean contains(int[] a, int x) {\n  if (a == null) return false;\n  boolean found = false;\n  for (int i = 0; i <= a.length; i++) {\n    if (a[i] == x) { found = true; break; }\n  }\n  return found;\n}\n\nThe loop guard has an off-by-one bug (<= instead of <). Which test exposes it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "a = {1}, x = 3",
+          "correct": true,
+          "explanation": "x is not found, so the loop runs to i = 1 = a.length and a[1] throws ArrayIndexOutOfBoundsException."
+        },
+        {
+          "id": "b",
+          "text": "a = {1, 2}, x = 2",
+          "correct": false,
+          "explanation": "x is found at index 1 and the loop breaks before the bad access."
+        },
+        {
+          "id": "c",
+          "text": "a = null, x = 1",
+          "correct": false,
+          "explanation": "Returns false immediately."
+        },
+        {
+          "id": "d",
+          "text": "Any test suite with 100% basic-block coverage",
+          "correct": false,
+          "explanation": "a = null and a = {1, 2}, x = 2 already reach 100% basic-block coverage and miss the bug. You need the loop to run to the end, i.e. the !b2 branch."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "lecture-example"
+      ]
+    },
+    {
+      "id": "q16",
+      "topic": "Coverage and bug detection",
+      "prompt": "int[] reverse(int[] a) {\n  int j = a.length - 1;\n  int[] res = new int[a.length];\n  for (int i = 0; i < a.length; i++) {\n    res[j] = a[i];\n  }\n  return res;\n}\n\nj is never decremented. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The single test a = {1} reaches 100% branch coverage but does not detect the bug",
+          "correct": true,
+          "explanation": "With one element, res[0] = a[0] is correct; both loop edges are taken."
+        },
+        {
+          "id": "b",
+          "text": "Adding a = {} and a = {1, 2} gives 100% loop coverage and a = {1, 2} detects the bug",
+          "correct": true,
+          "explanation": "For {1, 2}, j stays 1, so res[1] is written twice and res = {0, 2} instead of {2, 1}."
+        },
+        {
+          "id": "c",
+          "text": "100% branch coverage guarantees the bug is found",
+          "correct": false,
+          "explanation": "Exactly the point of the example: it does not."
+        },
+        {
+          "id": "d",
+          "text": "Loop coverage is usually used on its own instead of branch coverage",
+          "correct": false,
+          "explanation": "The lecture says it is typically combined with statement or branch coverage."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "lecture-example"
+      ]
+    },
+    {
+      "id": "q17",
+      "topic": "Measuring coverage",
+      "prompt": "How is control-flow coverage typically measured?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By instrumenting the code, e.g. setting branchCovered[k] = true at the start of each branch target, while the tests run",
+          "correct": true,
+          "explanation": "The lecture shows exactly this instrumentation of foo."
+        },
+        {
+          "id": "b",
+          "text": "By a static analysis that never runs the tests",
+          "correct": false,
+          "explanation": "Coverage is collected during test execution."
+        },
+        {
+          "id": "c",
+          "text": "By counting the lines of test code",
+          "correct": false,
+          "explanation": "Size of the test code says nothing about what was executed."
+        },
+        {
+          "id": "d",
+          "text": "High coverage proves the code is well tested",
+          "correct": false,
+          "explanation": "High coverage does not mean well tested, but low coverage does mean poorly tested."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q18",
+      "topic": "Coverage of a single test",
+      "prompt": "int oddProduct(int n) {\n  if (n < 0) return -1;            // b1\n  int p = 1;\n  for (int i = 1; i <= n; i++) {   // b2\n    if (i % 2 == 1) p *= i;        // b3\n  }\n  return p;\n}\n\nBlocks: 1: b1   2: return -1   3: p = 1; i = 1   4: b2   5: b3   6: p *= i   7: i++   8: return p\n\nWhat does the single test n = 1 cover?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Basic blocks 7/8",
+          "correct": true,
+          "explanation": "n = 1: b1 false, p = 1, b2 true, b3 true (1 odd), p *= 1, i++, b2 false, return p. Only 'return -1' is skipped."
+        },
+        {
+          "id": "b",
+          "text": "Branches 4/6",
+          "correct": true,
+          "explanation": "Covered: !b1, b2, !b2, b3. Missing: b1 (negative n) and !b3 (an even i)."
+        },
+        {
+          "id": "c",
+          "text": "Branches 5/6",
+          "correct": false,
+          "explanation": "Both b1 and !b3 are missing."
+        },
+        {
+          "id": "d",
+          "text": "Adding n = -1 and n = 2 gives 100% branch coverage",
+          "correct": true,
+          "explanation": "n = -1 covers b1; n = 2 visits i = 2, covering !b3."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ex2"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q19",
+      "topic": "Coverage criteria",
+      "prompt": "Statement coverage vs basic-block coverage: which is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Statement coverage = executed statements / total statements; it can also be computed over basic blocks or lines",
+          "correct": true,
+          "explanation": "The lecture defines it on statements and notes the block/line variants."
+        },
+        {
+          "id": "b",
+          "text": "Basic-block coverage and statement coverage always give the same percentage",
+          "correct": false,
+          "explanation": "Blocks can contain different numbers of statements, so the percentages can differ (100% is the same for both, though)."
+        },
+        {
+          "id": "c",
+          "text": "Branch coverage leads to more thorough testing than statement coverage",
+          "correct": true,
+          "explanation": "It subsumes statement coverage at 100%."
+        },
+        {
+          "id": "d",
+          "text": "Path coverage is feasible for any program with loops",
+          "correct": false,
+          "explanation": "Input-dependent loops create unboundedly many paths."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      }
+    }
+  ]
+}

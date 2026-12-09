@@ -1,0 +1,1033 @@
+{
+  "formatVersion": 1,
+  "id": "se-5-contracts-dafny",
+  "course": "Software Engineering VU (194.020)",
+  "title": "Exam practice 5: Design by contract, inheritance and Dafny",
+  "description": "Exam-style tasks on weakening/strengthening pre- and postconditions (Liskov), stronger/weaker conditions, Dafny contracts, functions vs methods, loop invariants and termination.",
+  "language": "en",
+  "createdAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "lec1",
+      "title": "Lecture 1: Formal modeling, design by contract, Dafny basics",
+      "kind": "slides"
+    },
+    {
+      "id": "lec2",
+      "title": "Lecture 2: Dafny arrays, frames, objects, inheritance and contracts",
+      "kind": "slides"
+    },
+    {
+      "id": "ex1",
+      "title": "Examples 1 (requirements, Dafny, contracts)",
+      "kind": "other"
+    },
+    {
+      "id": "ue4",
+      "title": "Exercise sheet 4 (requirements, Dafny, contracts)",
+      "kind": "other"
+    },
+    {
+      "id": "exam23",
+      "title": "Past exam Test 2 Group A, WS2023 (task styles only)",
+      "kind": "other"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "Weakened or strengthened",
+      "prompt": "Base method: int h(int x)\n  Precondition: x ∈ [0, 100]\n  Postcondition: return value y ∈ [0, 50]\n\nA subclass implements h with:\n  Precondition: x ∈ [-20, 200]\n  Postcondition: y ∈ [10, 40]\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The precondition is weakened",
+          "correct": true,
+          "explanation": "[-20, 200] contains [0, 100]: it accepts more inputs."
+        },
+        {
+          "id": "b",
+          "text": "The precondition is strengthened",
+          "correct": false,
+          "explanation": "It accepts more, not fewer, inputs."
+        },
+        {
+          "id": "c",
+          "text": "The precondition breaks the expected behaviour",
+          "correct": false,
+          "explanation": "Weakening is allowed: every call that was legal is still legal."
+        },
+        {
+          "id": "d",
+          "text": "The postcondition is weakened",
+          "correct": false,
+          "explanation": "[10, 40] is inside [0, 50], so it is stronger."
+        },
+        {
+          "id": "e",
+          "text": "The postcondition is strengthened",
+          "correct": true,
+          "explanation": "Fewer possible results: stronger."
+        },
+        {
+          "id": "f",
+          "text": "The postcondition breaks the expected behaviour",
+          "correct": false,
+          "explanation": "Clients relying on y ∈ [0, 50] are still satisfied."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "Liskov: a subclass may weaken (accept more) the precondition and strengthen (return fewer values) the postcondition. A strengthened precondition or a weakened postcondition breaks the expected behaviour; so does an incomparable one, which is neither weakened nor strengthened.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q02",
+      "topic": "Weakened or strengthened",
+      "prompt": "Base method: int h(int x)\n  Precondition: x ∈ [0, 100]\n  Postcondition: return value y ∈ [0, 50]\n\nA subclass implements h with:\n  Precondition: x ∈ [0, 0]\n  Postcondition: y ∈ [0, 50]\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The precondition is weakened",
+          "correct": false,
+          "explanation": "Only 0 is accepted now; fewer inputs."
+        },
+        {
+          "id": "b",
+          "text": "The precondition is strengthened",
+          "correct": true,
+          "explanation": "[0, 0] is a strict subset of [0, 100]."
+        },
+        {
+          "id": "c",
+          "text": "The precondition breaks the expected behaviour",
+          "correct": true,
+          "explanation": "A client may legally call h(42) on the base type, which the subclass does not accept."
+        },
+        {
+          "id": "d",
+          "text": "The postcondition is weakened",
+          "correct": false,
+          "explanation": "Identical to the base: neither weakened nor strengthened."
+        },
+        {
+          "id": "e",
+          "text": "The postcondition is strengthened",
+          "correct": false,
+          "explanation": "Identical, not strengthened."
+        },
+        {
+          "id": "f",
+          "text": "The postcondition breaks the expected behaviour",
+          "correct": false,
+          "explanation": "Same guarantee as the base."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "Liskov: a subclass may weaken (accept more) the precondition and strengthen (return fewer values) the postcondition. A strengthened precondition or a weakened postcondition breaks the expected behaviour; so does an incomparable one, which is neither weakened nor strengthened.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q03",
+      "topic": "Weakened or strengthened",
+      "prompt": "Base method: int h(int x)\n  Precondition: x ∈ [0, 100]\n  Postcondition: return value y ∈ [0, 50]\n\nA subclass implements h with:\n  Precondition: x ∈ [0, ∞]\n  Postcondition: y ∈ [0, ∞]\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The precondition is weakened",
+          "correct": true,
+          "explanation": "All non-negative integers, a superset of [0, 100]."
+        },
+        {
+          "id": "b",
+          "text": "The precondition is strengthened",
+          "correct": false,
+          "explanation": "It accepts more."
+        },
+        {
+          "id": "c",
+          "text": "The precondition breaks the expected behaviour",
+          "correct": false,
+          "explanation": "Accepting more inputs is fine."
+        },
+        {
+          "id": "d",
+          "text": "The postcondition is weakened",
+          "correct": true,
+          "explanation": "It may return values above 50."
+        },
+        {
+          "id": "e",
+          "text": "The postcondition is strengthened",
+          "correct": false,
+          "explanation": "More possible results, not fewer."
+        },
+        {
+          "id": "f",
+          "text": "The postcondition breaks the expected behaviour",
+          "correct": true,
+          "explanation": "A client relying on y <= 50 can be surprised."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "Liskov: a subclass may weaken (accept more) the precondition and strengthen (return fewer values) the postcondition. A strengthened precondition or a weakened postcondition breaks the expected behaviour; so does an incomparable one, which is neither weakened nor strengthened.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q04",
+      "topic": "Weakened or strengthened",
+      "prompt": "Base method: int h(int x)\n  Precondition: x ∈ [0, 100]\n  Postcondition: return value y ∈ [0, 50]\n\nA subclass implements h with:\n  Precondition: x ∈ [50, 150]\n  Postcondition: y ∈ [60, 70]\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The precondition is weakened",
+          "correct": false,
+          "explanation": "Neither superset nor subset: 0..49 is no longer accepted, 101..150 is new. Incomparable."
+        },
+        {
+          "id": "b",
+          "text": "The precondition is strengthened",
+          "correct": false,
+          "explanation": "Also not a subset, so not strengthened: incomparable."
+        },
+        {
+          "id": "c",
+          "text": "The precondition breaks the expected behaviour",
+          "correct": true,
+          "explanation": "Calls with x in [0, 49] are legal for the base but rejected now."
+        },
+        {
+          "id": "d",
+          "text": "The postcondition is weakened",
+          "correct": false,
+          "explanation": "Disjoint from [0, 50]: incomparable, not weakened."
+        },
+        {
+          "id": "e",
+          "text": "The postcondition is strengthened",
+          "correct": false,
+          "explanation": "Not a subset of [0, 50]: incomparable."
+        },
+        {
+          "id": "f",
+          "text": "The postcondition breaks the expected behaviour",
+          "correct": true,
+          "explanation": "Every result violates the base guarantee y <= 50."
+        }
+      ],
+      "difficulty": "hard",
+      "explanation": "Liskov: a subclass may weaken (accept more) the precondition and strengthen (return fewer values) the postcondition. A strengthened precondition or a weakened postcondition breaks the expected behaviour; so does an incomparable one, which is neither weakened nor strengthened.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q05",
+      "topic": "Weakened or strengthened",
+      "prompt": "Base method: int k(int x)\n  Precondition: x ∈ {1, 2, 3, 4, 5, 6}\n  Postcondition: y ∈ {10, 20, 30}\n\nA subclass implements h with:\n  Precondition: x ∈ {2, 4, 6}\n  Postcondition: y ∈ {10, 20, 30, 40}\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The precondition is weakened",
+          "correct": false,
+          "explanation": "Fewer inputs are accepted."
+        },
+        {
+          "id": "b",
+          "text": "The precondition is strengthened",
+          "correct": true,
+          "explanation": "{2, 4, 6} is a strict subset of the base set."
+        },
+        {
+          "id": "c",
+          "text": "The precondition breaks the expected behaviour",
+          "correct": true,
+          "explanation": "k(1) is legal for the base but not here."
+        },
+        {
+          "id": "d",
+          "text": "The postcondition is weakened",
+          "correct": true,
+          "explanation": "40 is a new possible result."
+        },
+        {
+          "id": "e",
+          "text": "The postcondition is strengthened",
+          "correct": false,
+          "explanation": "More results, not fewer."
+        },
+        {
+          "id": "f",
+          "text": "The postcondition breaks the expected behaviour",
+          "correct": true,
+          "explanation": "A client may not expect 40."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "Liskov: a subclass may weaken (accept more) the precondition and strengthen (return fewer values) the postcondition. A strengthened precondition or a weakened postcondition breaks the expected behaviour; so does an incomparable one, which is neither weakened nor strengthened.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q06",
+      "topic": "Weakened or strengthened",
+      "prompt": "Base method: int k(int x)\n  Precondition: x ∈ {1, 2, 3, 4, 5, 6}\n  Postcondition: y ∈ {10, 20, 30}\n\nA subclass implements h with:\n  Precondition: x ∈ (all integers)\n  Postcondition: y ∈ {30}\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The precondition is weakened",
+          "correct": true,
+          "explanation": "Accepts everything."
+        },
+        {
+          "id": "b",
+          "text": "The precondition is strengthened",
+          "correct": false,
+          "explanation": "Accepts more."
+        },
+        {
+          "id": "c",
+          "text": "The precondition breaks the expected behaviour",
+          "correct": false,
+          "explanation": "Fine for clients."
+        },
+        {
+          "id": "d",
+          "text": "The postcondition is weakened",
+          "correct": false,
+          "explanation": "Fewer results."
+        },
+        {
+          "id": "e",
+          "text": "The postcondition is strengthened",
+          "correct": true,
+          "explanation": "{30} is a subset of {10, 20, 30}."
+        },
+        {
+          "id": "f",
+          "text": "The postcondition breaks the expected behaviour",
+          "correct": false,
+          "explanation": "Still within the base guarantee. This is a valid substitute."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "Liskov: a subclass may weaken (accept more) the precondition and strengthen (return fewer values) the postcondition. A strengthened precondition or a weakened postcondition breaks the expected behaviour; so does an incomparable one, which is neither weakened nor strengthened.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q07",
+      "topic": "Weakened or strengthened",
+      "prompt": "Base method: int k(int x)\n  Precondition: x ∈ {1, 2, 3, 4, 5, 6}\n  Postcondition: y ∈ {10, 20, 30}\n\nA subclass implements h with:\n  Precondition: x ∈ {1, 2, 3, 4, 5, 6}\n  Postcondition: y ∈ {20, 30, 40}\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The precondition is weakened",
+          "correct": false,
+          "explanation": "Same as the base."
+        },
+        {
+          "id": "b",
+          "text": "The precondition is strengthened",
+          "correct": false,
+          "explanation": "Same as the base."
+        },
+        {
+          "id": "c",
+          "text": "The precondition breaks the expected behaviour",
+          "correct": false,
+          "explanation": "Equal preconditions are fine."
+        },
+        {
+          "id": "d",
+          "text": "The postcondition is weakened",
+          "correct": false,
+          "explanation": "Not a superset: 10 is missing."
+        },
+        {
+          "id": "e",
+          "text": "The postcondition is strengthened",
+          "correct": false,
+          "explanation": "Not a subset: 40 is new. Incomparable."
+        },
+        {
+          "id": "f",
+          "text": "The postcondition breaks the expected behaviour",
+          "correct": true,
+          "explanation": "40 violates the base guarantee."
+        }
+      ],
+      "difficulty": "hard",
+      "explanation": "Liskov: a subclass may weaken (accept more) the precondition and strengthen (return fewer values) the postcondition. A strengthened precondition or a weakened postcondition breaks the expected behaviour; so does an incomparable one, which is neither weakened nor strengthened.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q08",
+      "topic": "Liskov substitution",
+      "prompt": "Which rules must a subclass S of base class B follow so that S can be used wherever B is expected?",
+      "options": [
+        {
+          "id": "a",
+          "text": "S's preconditions are the same as or weaker than B's",
+          "correct": true,
+          "explanation": "Clients only know B's precondition, so S must accept at least those inputs."
+        },
+        {
+          "id": "b",
+          "text": "S's postconditions are the same as or stronger than B's",
+          "correct": true,
+          "explanation": "Clients rely on B's guarantee, so S must deliver at least that."
+        },
+        {
+          "id": "c",
+          "text": "S's preconditions are the same as or stronger than B's",
+          "correct": false,
+          "explanation": "That would reject calls that are legal for B."
+        },
+        {
+          "id": "d",
+          "text": "S's postconditions may be weaker if S documents it",
+          "correct": false,
+          "explanation": "Clients using B polymorphically never see S's documentation."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec2"
+      }
+    },
+    {
+      "id": "q09",
+      "topic": "Stronger and weaker conditions",
+      "prompt": "For integer x, which comparisons are correct? (C1 is stronger than C2 if the values satisfying C1 are a strict subset of those satisfying C2.)",
+      "options": [
+        {
+          "id": "a",
+          "text": "0 <= x < 20 and -1 < x <= 19 are equivalent",
+          "correct": true,
+          "explanation": "For integers, -1 < x means x >= 0 and x <= 19 means x < 20."
+        },
+        {
+          "id": "b",
+          "text": "0 <= x < 20 is weaker than 5 < x < 15",
+          "correct": true,
+          "explanation": "Every x in 6..14 is also in 0..19, but not the reverse."
+        },
+        {
+          "id": "c",
+          "text": "0 <= x < 20 is stronger than x < 25",
+          "correct": true,
+          "explanation": "0..19 is a strict subset of all integers below 25."
+        },
+        {
+          "id": "d",
+          "text": "0 <= x < 20 and 10 <= x <= 30 are comparable",
+          "correct": false,
+          "explanation": "x = 5 satisfies only the first, x = 25 only the second: incomparable."
+        },
+        {
+          "id": "e",
+          "text": "x == y and x > y are incomparable",
+          "correct": true,
+          "explanation": "They are disjoint; neither implies the other."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "Strong vs weak preconditions",
+      "prompt": "Which statements about the trade-off between strong and weak preconditions are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A weak precondition makes the method easy to use for clients",
+          "correct": true,
+          "explanation": "Any call works; no precondition can be violated."
+        },
+        {
+          "id": "b",
+          "text": "A weak precondition puts more burden on the method, which must handle all invalid inputs",
+          "correct": true,
+          "explanation": "E.g. null checks, range checks."
+        },
+        {
+          "id": "c",
+          "text": "A strong precondition puts the burden on the client",
+          "correct": true,
+          "explanation": "The client must ensure the inputs are valid."
+        },
+        {
+          "id": "d",
+          "text": "Preconditions should always be as weak as possible",
+          "correct": false,
+          "explanation": "It is a trade-off; a strong precondition makes the implementation simpler and can be the better design."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec1"
+      }
+    },
+    {
+      "id": "q11",
+      "topic": "Checking preconditions",
+      "prompt": "Which approaches to checking a precondition does the lecture show?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Return an error value such as -1",
+          "correct": true,
+          "explanation": "Approach 1."
+        },
+        {
+          "id": "b",
+          "text": "Throw an exception such as IndexOutOfBoundsException",
+          "correct": true,
+          "explanation": "Approach 2."
+        },
+        {
+          "id": "c",
+          "text": "Use an assertion (in Java, assertions are disabled by default)",
+          "correct": true,
+          "explanation": "Approach 3."
+        },
+        {
+          "id": "d",
+          "text": "Silently fix the input and continue",
+          "correct": false,
+          "explanation": "Not one of the approaches; it hides bugs."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec1"
+      }
+    },
+    {
+      "id": "q12",
+      "topic": "Pre- and postconditions in Dafny",
+      "prompt": "In Dafny, which statements about method contracts are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A precondition is a proof obligation at every call site and can be assumed at the start of the method body",
+          "correct": true,
+          "explanation": "Callers must establish it; the body may rely on it."
+        },
+        {
+          "id": "b",
+          "text": "A postcondition is a proof obligation at every return point and can be assumed by the caller after the call",
+          "correct": true,
+          "explanation": "The body must establish it; callers may rely on it."
+        },
+        {
+          "id": "c",
+          "text": "Callers can look at a method's body to learn what it returns",
+          "correct": false,
+          "explanation": "Method bodies are hidden by information hiding; only the contract is visible."
+        },
+        {
+          "id": "d",
+          "text": "Pre-, postconditions and assertions are ghost constructs, erased by the compiler",
+          "correct": true,
+          "explanation": "They are only used by the verifier."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec1"
+      }
+    },
+    {
+      "id": "q13",
+      "topic": "Functions vs methods",
+      "prompt": "Dafny code:\nfunction one(): int { 1 }\nmethod m1() returns (r: int) { r := 1; }\nmethod m2() returns (r: int) ensures r == 1 { r := 1; }\n\nmethod test() {\n  var a := m1();\n  var b := m2();\n  assert one() == 1;     // (A)\n  assert a == 1;         // (B)\n  assert b == 1;         // (C)\n  assert m1() == 1;      // (D)\n}\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(A) is proven, because functions are transparent",
+          "correct": true,
+          "explanation": "The verifier sees the function body."
+        },
+        {
+          "id": "b",
+          "text": "(B) is not proven, although m1 really returns 1",
+          "correct": true,
+          "explanation": "m1 has no postcondition, and callers only see the contract."
+        },
+        {
+          "id": "c",
+          "text": "(C) is proven",
+          "correct": true,
+          "explanation": "m2's postcondition r == 1 can be assumed after the call."
+        },
+        {
+          "id": "d",
+          "text": "(D) is invalid Dafny, because methods cannot be called inside expressions",
+          "correct": true,
+          "explanation": "Method calls must be statements (var x := m1();)."
+        },
+        {
+          "id": "e",
+          "text": "(B) is proven because Dafny inlines short methods",
+          "correct": false,
+          "explanation": "Dafny reasons modularly: only the contract counts."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ex1"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q14",
+      "topic": "Functions vs methods",
+      "prompt": "Which are differences between functions and methods in Dafny?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A function is deterministic and its body is an expression; a method's body is a sequence of statements",
+          "correct": true,
+          "explanation": "Functions denote values computed from their arguments."
+        },
+        {
+          "id": "b",
+          "text": "Functions are transparent to the verifier; method bodies are opaque to callers",
+          "correct": true,
+          "explanation": "Callers of a method see only its contract."
+        },
+        {
+          "id": "c",
+          "text": "Functions declare out-parameters; methods declare a result type",
+          "correct": false,
+          "explanation": "It is the other way round: methods have out-parameters, functions a result type."
+        },
+        {
+          "id": "d",
+          "text": "Functions may modify the heap if they have a modifies clause",
+          "correct": false,
+          "explanation": "Functions cannot modify anything; they only have a read frame (reads clause)."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec1"
+      }
+    },
+    {
+      "id": "q15",
+      "topic": "Loop invariants",
+      "prompt": "var x := 3;\nwhile x < 10\n  invariant x % 3 == 0\n{ x := *; }\nassert ...;\nUsing only the invariant and the negated guard, which assertions after the loop are proven?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x >= 10",
+          "correct": true,
+          "explanation": "Negated guard."
+        },
+        {
+          "id": "b",
+          "text": "x % 3 == 0",
+          "correct": true,
+          "explanation": "The invariant."
+        },
+        {
+          "id": "c",
+          "text": "x > 10",
+          "correct": true,
+          "explanation": "x >= 10 and a multiple of 3 means x >= 12."
+        },
+        {
+          "id": "d",
+          "text": "x == 12",
+          "correct": false,
+          "explanation": "x = 15 also satisfies both facts."
+        },
+        {
+          "id": "e",
+          "text": "x % 2 == 0",
+          "correct": false,
+          "explanation": "x = 15 is a counterexample."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "After a loop Dafny knows exactly: invariant ∧ ¬guard. Nothing about the body (here x := * picks any value) is used.",
+      "source": {
+        "ref": "ex1"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q16",
+      "topic": "Loop invariants",
+      "prompt": "var x, y := 0, 0;\nwhile x != 8\n  invariant x == 2 * y\n{ ... }\nWhich assertions after the loop are proven?",
+      "options": [
+        {
+          "id": "a",
+          "text": "y == 4",
+          "correct": true,
+          "explanation": "x == 8 (negated guard) and x == 2y give y = 4."
+        },
+        {
+          "id": "b",
+          "text": "x + y == 12",
+          "correct": true,
+          "explanation": "8 + 4."
+        },
+        {
+          "id": "c",
+          "text": "y > 4",
+          "correct": false,
+          "explanation": "y is exactly 4."
+        },
+        {
+          "id": "d",
+          "text": "x == 8",
+          "correct": true,
+          "explanation": "The negated guard."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q17",
+      "topic": "Loop invariants",
+      "prompt": "var x := 5;\nwhile x > 0\n  invariant x == 5\n{ x := *; }\nassert 1 == 2;\nIs the assertion proven?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: after the loop Dafny knows x == 5 and x <= 0, which is a contradiction, so anything follows",
+          "correct": true,
+          "explanation": "From false every assertion can be proven. In reality the loop never terminates (the body must keep x == 5, so the guard stays true)."
+        },
+        {
+          "id": "b",
+          "text": "No, 1 == 2 is false",
+          "correct": false,
+          "explanation": "The verifier reasons only from invariant ∧ ¬guard, which is unsatisfiable here."
+        },
+        {
+          "id": "c",
+          "text": "Dafny rejects the program because the invariant does not hold initially",
+          "correct": false,
+          "explanation": "x == 5 holds on entry."
+        },
+        {
+          "id": "d",
+          "text": "This shows partial correctness: every terminating trace is correct, and no trace terminates",
+          "correct": true,
+          "explanation": "Proving total correctness would additionally require termination, which fails here."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ex1"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q18",
+      "topic": "Partial and total correctness",
+      "prompt": "Which definitions are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A program is partially correct if every terminating trace is correct",
+          "correct": true,
+          "explanation": "Non-terminating traces are allowed."
+        },
+        {
+          "id": "b",
+          "text": "A program is totally correct if it is partially correct and always terminates",
+          "correct": true,
+          "explanation": "Definition from the lecture."
+        },
+        {
+          "id": "c",
+          "text": "Total correctness does not imply partial correctness",
+          "correct": false,
+          "explanation": "Total correctness includes partial correctness by definition."
+        },
+        {
+          "id": "d",
+          "text": "Dafny proves termination with decreases clauses (ranking functions)",
+          "correct": true,
+          "explanation": "Each recursive call or loop iteration must strictly decrease a well-founded measure."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec1"
+      }
+    },
+    {
+      "id": "q19",
+      "topic": "Termination",
+      "prompt": "Which of the following are decreasing steps under Dafny's lexicographic order on tuples (earlier components more significant)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(4, 12) to (4, 11)",
+          "correct": true,
+          "explanation": "First component equal, second decreases."
+        },
+        {
+          "id": "b",
+          "text": "(4, 2) to (3, 525600)",
+          "correct": true,
+          "explanation": "The first component decreases, so the second may grow arbitrarily."
+        },
+        {
+          "id": "c",
+          "text": "(3, 5) to (3, 5)",
+          "correct": false,
+          "explanation": "Equal, not strictly smaller."
+        },
+        {
+          "id": "d",
+          "text": "(2, 0) to (2, 1)",
+          "correct": false,
+          "explanation": "First equal, second increases."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec1"
+      }
+    },
+    {
+      "id": "q20",
+      "topic": "Well-founded orders",
+      "prompt": "Which relations are well-founded orders (no infinite descending chains)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Natural numbers with >",
+          "correct": true,
+          "explanation": "0 is the smallest element, so every chain stops."
+        },
+        {
+          "id": "b",
+          "text": "Integers with >",
+          "correct": false,
+          "explanation": "0 > -1 > -2 > ... never ends."
+        },
+        {
+          "id": "c",
+          "text": "Integers with a ≻ b iff |a| > |b|",
+          "correct": true,
+          "explanation": "Absolute values are natural numbers, so chains stop at 0."
+        },
+        {
+          "id": "d",
+          "text": "Sequences with a ≻ b iff len(a) > len(b)",
+          "correct": true,
+          "explanation": "Lengths are natural numbers."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ex1"
+      }
+    },
+    {
+      "id": "q21",
+      "topic": "Frames and old values",
+      "prompt": "Which statements about Dafny frames are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A modifies clause declares which parts of the caller's state a method may change",
+          "correct": true,
+          "explanation": "The method's write frame."
+        },
+        {
+          "id": "b",
+          "text": "Arrays newly allocated by the method do not need to be in its modifies clause",
+          "correct": true,
+          "explanation": "The caller had no access to them before the call."
+        },
+        {
+          "id": "c",
+          "text": "Functions have a reads clause but no modifies clause",
+          "correct": true,
+          "explanation": "Functions cannot modify anything; they declare a read frame."
+        },
+        {
+          "id": "d",
+          "text": "old(a[0]) in a postcondition refers to the value of a[0] at the end of the method",
+          "correct": false,
+          "explanation": "old(...) refers to the value in the pre-state, at the start of the method."
+        },
+        {
+          "id": "e",
+          "text": "Copying an array variable copies its elements",
+          "correct": false,
+          "explanation": "Arrays are references; copying the variable copies the reference."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec2"
+      }
+    },
+    {
+      "id": "q22",
+      "topic": "Object invariants",
+      "prompt": "What is an object invariant in Dafny?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A predicate (often Valid()) that is a postcondition of the constructor and a pre- and postcondition of every method and function",
+          "correct": true,
+          "explanation": "That is the lecture's definition."
+        },
+        {
+          "id": "b",
+          "text": "A loop invariant inside the constructor",
+          "correct": false,
+          "explanation": "It concerns the object's state across all operations."
+        },
+        {
+          "id": "c",
+          "text": "A condition that only needs to hold before the constructor runs",
+          "correct": false,
+          "explanation": "Before the constructor, the object does not exist yet."
+        },
+        {
+          "id": "d",
+          "text": "Something only the compiler checks at run time",
+          "correct": false,
+          "explanation": "It is checked by the verifier statically."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec2"
+      }
+    },
+    {
+      "id": "q23",
+      "topic": "Contracts and callers",
+      "prompt": "method compute(x: int, y: int) returns (r: int)\n  requires x == y + 3\n  ensures r >= x - y\nImplementation: r := 3;\nCaller: var r := compute(3, 0); assert r == 3;\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At run time compute returns 3",
+          "correct": true,
+          "explanation": "The body is r := 3."
+        },
+        {
+          "id": "b",
+          "text": "Dafny cannot prove assert r == 3",
+          "correct": true,
+          "explanation": "The caller only knows r >= 3; r = 7 would also satisfy the contract."
+        },
+        {
+          "id": "c",
+          "text": "The precondition holds at the call site",
+          "correct": true,
+          "explanation": "3 == 0 + 3."
+        },
+        {
+          "id": "d",
+          "text": "Changing the postcondition to ensures r == x - y lets Dafny prove the assertion",
+          "correct": true,
+          "explanation": "Then the caller knows r == 3."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ue4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q24",
+      "topic": "Dafny verifier",
+      "prompt": "Which statements about the Dafny verifier are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A verifier error should be read as a possible error in the code or the specification, not as proof the program fails",
+          "correct": true,
+          "explanation": "The verifier may lack information, e.g. a missing invariant."
+        },
+        {
+          "id": "b",
+          "text": "Proofs use symbolic values, not specific inputs",
+          "correct": true,
+          "explanation": "That is how one proof covers all inputs."
+        },
+        {
+          "id": "c",
+          "text": "A program is correct when the traces along all control paths are correct",
+          "correct": true,
+          "explanation": "E.g. both branches of an if."
+        },
+        {
+          "id": "d",
+          "text": "If Dafny proves a program correct, it is guaranteed to do what the client wants",
+          "correct": false,
+          "explanation": "It only proves the code meets its specification; the specification can itself be wrong or incomplete (verification, not validation)."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec1"
+      }
+    }
+  ]
+}
