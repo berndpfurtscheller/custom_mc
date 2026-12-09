@@ -1,0 +1,1352 @@
+{
+  "formatVersion": 1,
+  "id": "aiact-a3-austria",
+  "course": "AI Act",
+  "title": "AI Act & A3 study: AI Act for Austria",
+  "description": "Generated from the lecture slides by Dr. Christine Mayr: goals, scope, definitions, risk categories, high-risk obligations, and the A3 study risk register.",
+  "language": "en",
+  "createdAt": "2026-12-01",
+  "sources": [
+    {
+      "id": "aiact-slides",
+      "title": "AI Act & Studie A3 – AI Act for Austria (Mayr), lecture slides",
+      "kind": "slides"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "Goals of the AI Act",
+      "prompt": "Which of the following are stated goals of the AI Act (KI-VO)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Making trade in the EU internal market easier through uniform rules",
+          "correct": true,
+          "explanation": "Goal 1: the same rules in all member states so AI systems can be developed, sold and used across the EU."
+        },
+        {
+          "id": "b",
+          "text": "Promoting human-centred and trustworthy AI",
+          "correct": true,
+          "explanation": "Goal 2: AI should serve people, respect their rights and work traceably, safely and fairly."
+        },
+        {
+          "id": "c",
+          "text": "Protecting health, safety and fundamental rights",
+          "correct": true,
+          "explanation": "Goal 3: minimum standards, testing obligations and transparency rules prevent harm."
+        },
+        {
+          "id": "d",
+          "text": "Supporting innovation, especially for small companies and start-ups",
+          "correct": true,
+          "explanation": "Goal 4: the regulation explicitly includes measures to support SMEs and start-ups."
+        },
+        {
+          "id": "e",
+          "text": "Replacing national data protection law with a single AI-specific privacy regime",
+          "correct": false,
+          "explanation": "The AI Act does not replace the GDPR; the relationship to other EU law such as the GDPR remains in place."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 5-11"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q02",
+      "topic": "Balance",
+      "prompt": "The slides describe the AI Act as a 'balancing act'. Between what?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Protection of people and their rights on one side, economic development and innovation on the other",
+          "correct": true,
+          "explanation": "Slide 10: the KI-VO wants to secure both protection and innovation."
+        },
+        {
+          "id": "b",
+          "text": "EU law and US law",
+          "correct": false,
+          "explanation": "The balance described is between protection goals and innovation, not between legal systems."
+        },
+        {
+          "id": "c",
+          "text": "Providers and deployers",
+          "correct": false,
+          "explanation": "Providers and deployers have different obligations, but this is not the balance the slide describes."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 10"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q03",
+      "topic": "Who is affected",
+      "prompt": "Who falls within the personal scope of the AI Act?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Providers of AI systems located outside the EU",
+          "correct": true,
+          "explanation": "Providers are covered even if they sit outside the EU."
+        },
+        {
+          "id": "b",
+          "text": "Deployers (Betreiber) with seat or activities in the EU",
+          "correct": true,
+          "explanation": "Listed as group 2 of the affected parties."
+        },
+        {
+          "id": "c",
+          "text": "Importers, distributors and product manufacturers",
+          "correct": true,
+          "explanation": "Listed as group 3."
+        },
+        {
+          "id": "d",
+          "text": "Authorised representatives of non-EU providers",
+          "correct": true,
+          "explanation": "Listed as group 4 (Bevollmächtigte)."
+        },
+        {
+          "id": "e",
+          "text": "Affected persons in the EU on whom an AI system acts",
+          "correct": true,
+          "explanation": "Listed as group 5."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 12"
+      },
+      "difficulty": "easy",
+      "explanation": "All five groups are listed. The scope is deliberately broad."
+    },
+    {
+      "id": "q04",
+      "topic": "Provider vs. deployer",
+      "prompt": "According to Art 3 Z 3, which of these make someone a 'provider' (Anbieter) of an AI system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Developing an AI system (or having it developed) and placing it on the market under their own name or trademark",
+          "correct": true,
+          "explanation": "This is the core of the definition."
+        },
+        {
+          "id": "b",
+          "text": "Putting an AI system into service under their own name or trademark",
+          "correct": true,
+          "explanation": "Putting into service under one's own name also qualifies."
+        },
+        {
+          "id": "c",
+          "text": "It only counts if the system is offered for payment",
+          "correct": false,
+          "explanation": "The definition says 'entgeltlich oder unentgeltlich': free of charge counts too."
+        },
+        {
+          "id": "d",
+          "text": "Using an AI system under one's own responsibility for professional purposes",
+          "correct": false,
+          "explanation": "That describes a deployer (Betreiber, Art 3 Z 4), not a provider."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 13"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q05",
+      "topic": "Provider vs. deployer",
+      "prompt": "Which of the following are deployers (Betreiber) under Art 3 Z 4 KI-VO?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A police directorate using an AI system for law enforcement",
+          "correct": true,
+          "explanation": "The slides name the Landespolizeidirektion as an example of a deployer."
+        },
+        {
+          "id": "b",
+          "text": "A company using an AI tool for screening job applications",
+          "correct": true,
+          "explanation": "It uses the system under its own responsibility in a professional context."
+        },
+        {
+          "id": "c",
+          "text": "A private person using an AI image generator for a hobby",
+          "correct": false,
+          "explanation": "Purely personal, non-professional use is excluded from the deployer definition."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 14"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q06",
+      "topic": "Territorial scope",
+      "prompt": "A chatbot developed by a Canadian company is embedded on a website of an EU company. Does the AI Act apply?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because the AI output is used in the EU",
+          "correct": true,
+          "explanation": "The regulation also covers third-country providers and deployers if the output is used in the EU. This is exactly the slide's example."
+        },
+        {
+          "id": "b",
+          "text": "No, because the provider is not located in the EU",
+          "correct": false,
+          "explanation": "Location of the provider is not decisive; use of the output in the EU is."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 15"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q07",
+      "topic": "Exceptions",
+      "prompt": "Which uses are generally excluded from the AI Act?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AI used exclusively for military, defence or national security purposes",
+          "correct": true,
+          "explanation": "E.g. an AI steering military drones is not covered."
+        },
+        {
+          "id": "b",
+          "text": "Purely personal, non-professional use by natural persons",
+          "correct": true,
+          "explanation": "E.g. using an image generator only for your own hobby."
+        },
+        {
+          "id": "c",
+          "text": "AI developed solely for scientific research, before it is placed on the market or tested under real conditions",
+          "correct": true,
+          "explanation": "The research exception ends once the system is placed on the market or tested in real conditions."
+        },
+        {
+          "id": "d",
+          "text": "Open-source AI systems that are high-risk",
+          "correct": false,
+          "explanation": "Open source is generally exempt, but not if the system is high-risk or falls under prohibitions."
+        },
+        {
+          "id": "e",
+          "text": "A university using an AI system to grade exams",
+          "correct": false,
+          "explanation": "Education (assessment) is a high-risk area under Annex III, not an exception."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 16-17"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q08",
+      "topic": "Definition of an AI system",
+      "prompt": "Which characteristics belong to the definition of an AI system (Art 3 Z 1)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Machine-based (hardware and software)",
+          "correct": true,
+          "explanation": "An AI system always needs hardware and software."
+        },
+        {
+          "id": "b",
+          "text": "Operates with some degree of autonomy",
+          "correct": true,
+          "explanation": "It works more or less independently, not necessarily entirely without humans."
+        },
+        {
+          "id": "c",
+          "text": "Must keep learning after deployment",
+          "correct": false,
+          "explanation": "Adaptiveness 'can' exist but is not required."
+        },
+        {
+          "id": "d",
+          "text": "Infers outputs such as predictions, content, recommendations or decisions from inputs",
+          "correct": true,
+          "explanation": "The ability to infer ('Ableitung') is the decisive feature."
+        },
+        {
+          "id": "e",
+          "text": "Outputs can influence physical or virtual environments",
+          "correct": true,
+          "explanation": "E.g. steering a robot arm or a software filter."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 18-20"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q09",
+      "topic": "Definition of an AI system",
+      "prompt": "A pocket calculator processes inputs and produces outputs. Is it an AI system under the KI-VO?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, because it produces outputs from inputs",
+          "correct": false,
+          "explanation": "Producing outputs alone is not enough."
+        },
+        {
+          "id": "b",
+          "text": "No, because it only executes fixed rules set by humans and does not infer solutions itself",
+          "correct": true,
+          "explanation": "Slide 19: simple programs following fixed, human-defined rules are not AI systems; the ability to infer is decisive."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 19"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q10",
+      "topic": "Risk",
+      "prompt": "How does Art 3 Z 2 define 'risk'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The combination of the probability of harm occurring and the severity of that harm",
+          "correct": true,
+          "explanation": "This is the definition on slide 21."
+        },
+        {
+          "id": "b",
+          "text": "The probability that an AI system makes a wrong decision",
+          "correct": false,
+          "explanation": "Probability alone is incomplete; severity is the second component."
+        },
+        {
+          "id": "c",
+          "text": "The number of persons affected by an AI system",
+          "correct": false,
+          "explanation": "Not part of the definition."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 21"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q11",
+      "topic": "AI literacy (Art 4)",
+      "prompt": "Which statements about AI literacy under Art 4 are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It applies to both providers and deployers",
+          "correct": true,
+          "explanation": "Both must take measures for their staff."
+        },
+        {
+          "id": "b",
+          "text": "It covers staff and other persons acting on their behalf",
+          "correct": true,
+          "explanation": "Personal and commissioned third parties are included."
+        },
+        {
+          "id": "c",
+          "text": "The standard is 'to the best extent possible' (nach besten Kräften), without rigid requirements",
+          "correct": true,
+          "explanation": "Measures depend on the individual case and context."
+        },
+        {
+          "id": "d",
+          "text": "Violations lead to direct fines specifically for missing AI literacy",
+          "correct": false,
+          "explanation": "No direct sanctions, but it matters for liability and duty of care."
+        },
+        {
+          "id": "e",
+          "text": "Persons responsible for human oversight of high-risk AI must also be authorised to intervene",
+          "correct": true,
+          "explanation": "For high-risk systems they need training, competence and authority to steer or correct."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 22-23"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q12",
+      "topic": "Process",
+      "prompt": "What is the correct first step when assessing a system under the AI Act?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Check whether it is an AI system within the meaning of the regulation",
+          "correct": true,
+          "explanation": "Step 1 of the process. Only then are risk categories relevant."
+        },
+        {
+          "id": "b",
+          "text": "Carry out the conformity assessment",
+          "correct": false,
+          "explanation": "That is step 5 and only for high-risk systems."
+        },
+        {
+          "id": "c",
+          "text": "Classify it into a risk category",
+          "correct": false,
+          "explanation": "That is step 2, after confirming it is an AI system at all."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 25"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q13",
+      "topic": "Risk categories",
+      "prompt": "Which risk categories does the AI Act distinguish?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prohibited (unacceptable risk)",
+          "correct": true,
+          "explanation": "Art 5 practices."
+        },
+        {
+          "id": "b",
+          "text": "High risk",
+          "correct": true,
+          "explanation": "Art 6 and Annexes I and III."
+        },
+        {
+          "id": "c",
+          "text": "Limited risk",
+          "correct": true,
+          "explanation": "Mainly transparency obligations."
+        },
+        {
+          "id": "d",
+          "text": "Minimal risk",
+          "correct": true,
+          "explanation": "No specific obligations."
+        },
+        {
+          "id": "e",
+          "text": "Critical risk",
+          "correct": false,
+          "explanation": "Not a category of the AI Act. Critical infrastructure is an Annex III area, not a risk level."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 25"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q14",
+      "topic": "Prohibited practices (Art 5)",
+      "prompt": "Which AI practices are prohibited under Art 5 (subject to narrow exceptions)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Social scoring leading to unjustified or out-of-context disadvantage",
+          "correct": true,
+          "explanation": "Listed as prohibited; permissible purpose-bound assessments are an exception."
+        },
+        {
+          "id": "b",
+          "text": "Untargeted scraping of facial images to build facial recognition databases",
+          "correct": true,
+          "explanation": "Prohibited without exceptions."
+        },
+        {
+          "id": "c",
+          "text": "Emotion recognition in the workplace and in education",
+          "correct": true,
+          "explanation": "Prohibited, except for medical or safety reasons."
+        },
+        {
+          "id": "d",
+          "text": "Exploiting vulnerabilities due to age, disability or social situation",
+          "correct": true,
+          "explanation": "Prohibited, no exceptions listed."
+        },
+        {
+          "id": "e",
+          "text": "AI-based spam filters",
+          "correct": false,
+          "explanation": "A spam filter is a minimal-risk application."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 27-28"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q15",
+      "topic": "Prohibited practices (Art 5)",
+      "prompt": "Real-time remote biometric identification in public spaces for law enforcement is ...",
+      "options": [
+        {
+          "id": "a",
+          "text": "generally prohibited",
+          "correct": true,
+          "explanation": "It is on the list of prohibited practices."
+        },
+        {
+          "id": "b",
+          "text": "allowed in narrow exceptions such as searching for victims, preventing threats or serious crimes",
+          "correct": true,
+          "explanation": "Narrow exceptions exist."
+        },
+        {
+          "id": "c",
+          "text": "in those exceptions subject to authorisation, a fundamental rights impact assessment and registration",
+          "correct": true,
+          "explanation": "The exceptions come with these safeguards."
+        },
+        {
+          "id": "d",
+          "text": "generally allowed as long as the police deploy it",
+          "correct": false,
+          "explanation": "Being a police authority alone is not enough."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 28"
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "q16",
+      "topic": "High-risk classification",
+      "prompt": "Under the product safety route, when is an AI system high-risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When it is a safety component of a product under Annex I, or is itself such a product, AND requires third-party conformity assessment",
+          "correct": true,
+          "explanation": "Both conditions must be met at the same time."
+        },
+        {
+          "id": "b",
+          "text": "Whenever it is a safety component of any product",
+          "correct": false,
+          "explanation": "The third-party conformity assessment condition must also be fulfilled."
+        },
+        {
+          "id": "c",
+          "text": "Whenever it processes personal data",
+          "correct": false,
+          "explanation": "Processing personal data alone does not make a system high-risk."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 29"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q17",
+      "topic": "High-risk classification",
+      "prompt": "Which of these application areas are listed as high-risk by purpose (Annex III)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Education: admission, assessment, exam supervision",
+          "correct": true,
+          "explanation": "Education is listed."
+        },
+        {
+          "id": "b",
+          "text": "Employment: hiring, promotion, monitoring",
+          "correct": true,
+          "explanation": "Employment and HR are listed."
+        },
+        {
+          "id": "c",
+          "text": "Creditworthiness and access to essential public services",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "d",
+          "text": "Migration, asylum and border control",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "e",
+          "text": "Video game AI for non-player characters",
+          "correct": false,
+          "explanation": "Not an Annex III area; typically minimal risk."
+        },
+        {
+          "id": "f",
+          "text": "Critical infrastructure management and operation",
+          "correct": true,
+          "explanation": "Listed."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 30"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q18",
+      "topic": "Provider obligations",
+      "prompt": "Match the article: which statements about provider obligations for high-risk AI are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Art 9 requires a continuous risk management system across the whole lifecycle",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "b",
+          "text": "Art 10 requires training, validation and test data to be suitable, representative and as free of bias as possible",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "c",
+          "text": "Art 12 requires logging capabilities to record relevant events",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "d",
+          "text": "Art 14 is about accuracy, robustness and cybersecurity",
+          "correct": false,
+          "explanation": "That is Art 15. Art 14 is human oversight."
+        },
+        {
+          "id": "e",
+          "text": "Art 11 requires technical documentation",
+          "correct": true,
+          "explanation": "Correct."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 34"
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "q19",
+      "topic": "Provider vs. deployer",
+      "prompt": "Which short summary of the roles for high-risk systems matches the slides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Providers build and technically safeguard the system; deployers use it responsibly in daily operation",
+          "correct": true,
+          "explanation": "Slide 33."
+        },
+        {
+          "id": "b",
+          "text": "Deployers are responsible for the conformity assessment",
+          "correct": false,
+          "explanation": "Ensuring conformity before placing on the market is the provider's duty (Art 16)."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 33"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q20",
+      "topic": "Human oversight (Art 14)",
+      "prompt": "Human oversight under Art 14 should enable the overseeing persons to ...",
+      "options": [
+        {
+          "id": "a",
+          "text": "stay aware of automation bias, i.e. over-reliance on the system's output",
+          "correct": true,
+          "explanation": "Point b."
+        },
+        {
+          "id": "b",
+          "text": "decide not to use the system or to disregard, override or reverse its output",
+          "correct": true,
+          "explanation": "Point d."
+        },
+        {
+          "id": "c",
+          "text": "interrupt the system with a 'stop button' so it comes to a safe halt",
+          "correct": true,
+          "explanation": "Point e."
+        },
+        {
+          "id": "d",
+          "text": "correctly interpret the system's output",
+          "correct": true,
+          "explanation": "Point c."
+        },
+        {
+          "id": "e",
+          "text": "modify the model's training data during operation",
+          "correct": false,
+          "explanation": "Not part of Art 14."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 40"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q21",
+      "topic": "HITL, HOTL, HIC",
+      "prompt": "Which pairing is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Human-in-the-Loop: interactive involvement of a human in each decision",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "b",
+          "text": "Human-on-the-Loop: review and control by a human",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "c",
+          "text": "Human-in-Command: no human involvement at all",
+          "correct": false,
+          "explanation": "Human-in-Command means overall control by a human."
+        },
+        {
+          "id": "d",
+          "text": "Human-on-the-Loop: the human approves every single output before it takes effect",
+          "correct": false,
+          "explanation": "That describes Human-in-the-Loop."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 41"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q22",
+      "topic": "Provider obligations after deployment",
+      "prompt": "Which are obligations of providers after a high-risk system has been put into service?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ongoing monitoring",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "b",
+          "text": "Reporting serious incidents and safety-relevant malfunctions to authorities",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "c",
+          "text": "Changing the system only after a renewed conformity assessment",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "d",
+          "text": "Decommissioning the system if it can no longer be operated compliantly or safely",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "e",
+          "text": "Deleting all logs after the first month",
+          "correct": false,
+          "explanation": "Logs must be kept, not deleted."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 46"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q23",
+      "topic": "Deployer obligations (Art 26)",
+      "prompt": "How long must deployers keep logs of a high-risk AI system at minimum according to the slides?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At least one month",
+          "correct": false,
+          "explanation": "Too short."
+        },
+        {
+          "id": "b",
+          "text": "At least six months",
+          "correct": true,
+          "explanation": "Slide 52: 'Speicherung für mindestens sechs Monate'."
+        },
+        {
+          "id": "c",
+          "text": "At least ten years",
+          "correct": false,
+          "explanation": "Not stated for deployer logs."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 52"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q24",
+      "topic": "Deployer obligations (Art 26)",
+      "prompt": "Which are deployer obligations under Art 26?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use according to the provider's instructions for use",
+          "correct": true,
+          "explanation": "Nutzung."
+        },
+        {
+          "id": "b",
+          "text": "Assign trained and authorised persons for oversight",
+          "correct": true,
+          "explanation": "Aufsicht."
+        },
+        {
+          "id": "c",
+          "text": "Inform employees and their representatives",
+          "correct": true,
+          "explanation": "Arbeitnehmer."
+        },
+        {
+          "id": "d",
+          "text": "Inform affected persons",
+          "correct": true,
+          "explanation": "Transparenz."
+        },
+        {
+          "id": "e",
+          "text": "Develop their own technical documentation of the model's architecture",
+          "correct": false,
+          "explanation": "Technical documentation (Art 11) is the provider's job."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 51-52"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q25",
+      "topic": "A3 study",
+      "prompt": "What does the A3 'AI Act for Austria' study aim to provide?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Recommendations on organisational, technical and legal measures across the AI lifecycle",
+          "correct": true,
+          "explanation": "Listed goal."
+        },
+        {
+          "id": "b",
+          "text": "Identification of challenges when implementing the AI Act in real critical infrastructures",
+          "correct": true,
+          "explanation": "Listed goal."
+        },
+        {
+          "id": "c",
+          "text": "Proposals for implementing requirements in high-risk systems",
+          "correct": true,
+          "explanation": "Listed goal."
+        },
+        {
+          "id": "d",
+          "text": "A new draft of the AI Act for the Austrian parliament",
+          "correct": false,
+          "explanation": "The study gives practical recommendations, not legislation."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 55-56"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q26",
+      "topic": "Risk management",
+      "prompt": "Which benefits of systematic risk management are named?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Legal certainty and avoiding fines",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "b",
+          "text": "Protection against financial and operational damage",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "c",
+          "text": "Increased trust of users and stakeholders",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "d",
+          "text": "Safe and responsible introduction of new technologies",
+          "correct": true,
+          "explanation": "Listed as innovation capacity."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 57"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q27",
+      "topic": "Data Science Trajectories",
+      "prompt": "Into which three activity categories does the DST framework group processes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Exploratory activities",
+          "correct": true,
+          "explanation": "E.g. goal exploration, data source exploration."
+        },
+        {
+          "id": "b",
+          "text": "Goal-directed activities",
+          "correct": true,
+          "explanation": "E.g. business understanding, modelling, evaluation, deployment (similar to CRISP-DM)."
+        },
+        {
+          "id": "c",
+          "text": "Data management activities",
+          "correct": true,
+          "explanation": "E.g. data acquisition, simulation, architecture, release."
+        },
+        {
+          "id": "d",
+          "text": "Compliance activities",
+          "correct": false,
+          "explanation": "Not one of the three DST categories."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 62-67"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q28",
+      "topic": "Risk register",
+      "prompt": "An attacker manipulates the training data to make the model produce harmful predictions. Which risk is this?",
+      "options": [
+        {
+          "id": "a",
+          "text": "M-02 Poisoning attack",
+          "correct": true,
+          "explanation": "Poisoning targets the training process."
+        },
+        {
+          "id": "b",
+          "text": "M-05 Input manipulation",
+          "correct": false,
+          "explanation": "Input manipulation targets inputs at prediction time, not training."
+        },
+        {
+          "id": "c",
+          "text": "M-03 Model theft/extraction",
+          "correct": false,
+          "explanation": "That aims at replicating the model."
+        },
+        {
+          "id": "d",
+          "text": "M-07 Data drift",
+          "correct": false,
+          "explanation": "Drift is a natural change in data, not an attack."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 71, 74"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q29",
+      "topic": "Risk register",
+      "prompt": "What is the difference between data drift (M-07) and concept drift (M-08)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Data drift: the real input data change over time compared to the training data",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "b",
+          "text": "Concept drift: the relationship between inputs and the target variable changes over time",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "c",
+          "text": "Both are deliberate attacks by an adversary",
+          "correct": false,
+          "explanation": "Both are natural changes, not attacks."
+        },
+        {
+          "id": "d",
+          "text": "Both can be mitigated by regular model updates and monitoring",
+          "correct": true,
+          "explanation": "Regular updates are listed for both; monitoring for data drift and adaptive learning for concept drift."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 76-77"
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "q30",
+      "topic": "Risk register",
+      "prompt": "Which measures are named against overfitting (M-10)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bootstrapping",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "b",
+          "text": "k-fold cross-validation",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "c",
+          "text": "Collecting less training data",
+          "correct": false,
+          "explanation": "Not a measure; less data tends to make overfitting worse."
+        },
+        {
+          "id": "d",
+          "text": "Prompt injection filters",
+          "correct": false,
+          "explanation": "Unrelated; that is M-06."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 79"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q31",
+      "topic": "Risk register",
+      "prompt": "Prompt injection (M-06) ...",
+      "options": [
+        {
+          "id": "a",
+          "text": "tries to make an LLM bypass the application's original instructions using crafted inputs",
+          "correct": true,
+          "explanation": "Correct description."
+        },
+        {
+          "id": "b",
+          "text": "is countered among others by input validation and context separation",
+          "correct": true,
+          "explanation": "Both are listed measures."
+        },
+        {
+          "id": "c",
+          "text": "only affects image classification models",
+          "correct": false,
+          "explanation": "It targets Large Language Models."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 75"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q32",
+      "topic": "Risk register",
+      "prompt": "Which risks belong to the 'regulatory and economic challenges' group?",
+      "options": [
+        {
+          "id": "a",
+          "text": "B-01 Data protection",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "b",
+          "text": "B-02 Technology dependence",
+          "correct": true,
+          "explanation": "Correct."
+        },
+        {
+          "id": "c",
+          "text": "G-01 Discrimination and bias",
+          "correct": false,
+          "explanation": "That is an ethical and societal challenge (G group)."
+        },
+        {
+          "id": "d",
+          "text": "M-10 Overfitting",
+          "correct": false,
+          "explanation": "That is a model and data risk (M group)."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 81-84"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q33",
+      "topic": "Risk register",
+      "prompt": "Which measure is suggested against technology dependence (B-02)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Prioritising 'make' over 'buy' for AI applications",
+          "correct": true,
+          "explanation": "Listed in the 'other' column."
+        },
+        {
+          "id": "b",
+          "text": "Extensive AI training for all staff",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "c",
+          "text": "Relying on a single AI vendor for all applications",
+          "correct": false,
+          "explanation": "That would increase dependence."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 83"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q34",
+      "topic": "Fundamental rights",
+      "prompt": "Which fundamental rights from the EU Charter are particularly affected by facial recognition in public spaces?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Right to privacy (Art 7)",
+          "correct": true,
+          "explanation": "Permanent recording and identification in public."
+        },
+        {
+          "id": "b",
+          "text": "Protection of personal data (Art 8)",
+          "correct": true,
+          "explanation": "Facial data are uniquely identifying and cannot be changed."
+        },
+        {
+          "id": "c",
+          "text": "Freedom of assembly (Art 12)",
+          "correct": true,
+          "explanation": "People might avoid demonstrations."
+        },
+        {
+          "id": "d",
+          "text": "Non-discrimination (Art 21)",
+          "correct": true,
+          "explanation": "Facial recognition is demonstrably more error-prone for certain groups."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 97"
+      },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q35",
+      "topic": "Law enforcement",
+      "prompt": "Under Art 3 Z 45, which bodies count as 'law enforcement authorities'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Courts and public prosecutors",
+          "correct": true,
+          "explanation": "Judicial authorities are included."
+        },
+        {
+          "id": "b",
+          "text": "Criminal police",
+          "correct": true,
+          "explanation": "Included, functionally bound to the judiciary."
+        },
+        {
+          "id": "c",
+          "text": "Security authorities responsible for averting threats to public safety",
+          "correct": true,
+          "explanation": "The KI-VO definition does not distinguish between judiciary and security police."
+        },
+        {
+          "id": "d",
+          "text": "Private security companies",
+          "correct": false,
+          "explanation": "Not public authorities in the sense of the definition."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 99-100"
+      },
+      "difficulty": "hard"
+    },
+    {
+      "id": "q36",
+      "topic": "Procurement",
+      "prompt": "Which are criteria for evaluating potential AI vendors?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Technological competence",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "b",
+          "text": "Experience and references in critical infrastructure",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "c",
+          "text": "Compliance and security standards",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "d",
+          "text": "Integration into existing IT landscapes",
+          "correct": true,
+          "explanation": "Listed."
+        },
+        {
+          "id": "e",
+          "text": "Costs and economic efficiency",
+          "correct": true,
+          "explanation": "Listed."
+        }
+      ],
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slide 92"
+      },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q37",
+      "topic": "Prohibited practices (Art 5)",
+      "prompt": "Which of the following AI uses are prohibited under Art 5?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AI-based credit scoring of private customers",
+          "correct": false,
+          "explanation": "Creditworthiness assessment is high-risk (Annex III), not prohibited."
+        },
+        {
+          "id": "b",
+          "text": "Screening job applications with AI",
+          "correct": false,
+          "explanation": "Employment is a high-risk area, so it is allowed with obligations."
+        },
+        {
+          "id": "c",
+          "text": "Emotion recognition in a hospital for medical reasons",
+          "correct": false,
+          "explanation": "Emotion recognition is only prohibited at work and in education, and medical or safety reasons are an exception."
+        },
+        {
+          "id": "d",
+          "text": "AI-supported exam supervision at a university",
+          "correct": false,
+          "explanation": "Exam supervision is listed as high-risk in education, not prohibited."
+        }
+      ],
+      "explanation": "None of these is prohibited. All of them are either high-risk or fall under an exception. Don't confuse high-risk with prohibited.",
+      "source": {
+        "ref": "aiact-slides",
+        "location": "slides 28, 30"
+      },
+      "difficulty": "hard"
+    }
+  ]
+}

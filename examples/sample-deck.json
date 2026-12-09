@@ -1,0 +1,51 @@
+{
+  "formatVersion": 1,
+  "id": "sample-probability",
+  "course": "Sample Course: Statistics",
+  "title": "Basic probability",
+  "description": "Small example deck showing every feature of the format.",
+  "language": "en",
+  "createdAt": "2026-12-01",
+  "sources": [
+    { "id": "lecture02", "title": "Lecture 2 slides: Probability", "kind": "slides" }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "Probability axioms",
+      "prompt": "Which of the following statements about probabilities are true?",
+      "options": [
+        { "id": "a", "text": "P(A) can be greater than 1.", "correct": false, "explanation": "Every probability lies between 0 and 1." },
+        { "id": "b", "text": "P(not A) = 1 - P(A).", "correct": true, "explanation": "A and its complement are disjoint and together cover the whole sample space." },
+        { "id": "c", "text": "P(empty set) = 0.", "correct": true, "explanation": "Follows from the axioms: the empty set and the sample space are disjoint, so P(empty set) must be 0." },
+        { "id": "d", "text": "P(A or B) = P(A) + P(B) for any events A and B.", "correct": false, "explanation": "Only for disjoint events. In general you must subtract P(A and B)." }
+      ],
+      "source": { "ref": "lecture02", "location": "slides 4-6" },
+      "difficulty": "easy"
+    },
+    {
+      "id": "q02",
+      "topic": "Independence",
+      "prompt": "Two events A and B have P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.3. Which statements are true?",
+      "options": [
+        { "id": "a", "text": "A and B are independent.", "correct": false, "explanation": "Independence would need P(A and B) = 0.5 * 0.4 = 0.2, but it is 0.3." },
+        { "id": "b", "text": "A and B are disjoint.", "correct": false, "explanation": "Disjoint events have P(A and B) = 0, but here it is 0.3." },
+        { "id": "c", "text": "P(A or B) = 0.9.", "correct": false, "explanation": "P(A or B) = 0.5 + 0.4 - 0.3 = 0.6." }
+      ],
+      "explanation": "None of the options is correct. Check the product rule for independence and the addition rule for unions.",
+      "source": { "ref": "lecture02", "location": "slide 14" },
+      "difficulty": "medium"
+    },
+    {
+      "id": "q03",
+      "topic": "Conditional probability",
+      "prompt": "P(A | B) is defined as P(A and B) / P(B), provided P(B) > 0.",
+      "options": [
+        { "id": "a", "text": "True", "correct": true, "explanation": "This is exactly the definition from the lecture." }
+      ],
+      "source": { "ref": "lecture02", "location": "slide 18" },
+      "difficulty": "easy",
+      "tags": ["definition"]
+    }
+  ]
+}
