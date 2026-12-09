@@ -1,0 +1,499 @@
+{
+  "formatVersion": 1,
+  "id": "se-4-spec-boundary-testing",
+  "course": "Software Engineering VU (194.020)",
+  "title": "Exam practice 4: Specification-based and boundary testing",
+  "description": "Exam-style tasks on equivalence partitions, combining and merging partitions, on/off points and minimal boundary test suites, plus the 7-step approach.",
+  "language": "en",
+  "createdAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "lec4",
+      "title": "Lecture 4: Specification-based, boundary and control-flow (structural) testing",
+      "kind": "slides"
+    },
+    {
+      "id": "ex2",
+      "title": "Examples 2 (V&V, test levels, partitions, coverage)",
+      "kind": "other"
+    },
+    {
+      "id": "ue5",
+      "title": "Exercise sheet 5 (testing principles, testability, coverage, MC/DC)",
+      "kind": "other"
+    },
+    {
+      "id": "ue6",
+      "title": "Exercise sheet 6 (data flow, PBT, doubles, mutation, test quality)",
+      "kind": "other"
+    },
+    {
+      "id": "exam23",
+      "title": "Past exam Test 2 Group A, WS2023 (task styles only)",
+      "kind": "other"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "Partitions",
+      "prompt": "A weather station has the method\n  boolean isHot(int temp, boolean summer)\nOn normal days a temperature above 30 counts as hot. In summer, only temperatures above 35 count as hot. Values below -50 mean the sensor is broken; then the method throws an exception.\n\nWhich partitions of temp are needed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "[-∞, -51] (exception)",
+          "correct": true,
+          "explanation": "Every value below -50 behaves the same: an exception."
+        },
+        {
+          "id": "b",
+          "text": "[-50, 30] (never hot)",
+          "correct": true,
+          "explanation": "Not hot in either season."
+        },
+        {
+          "id": "c",
+          "text": "[31, 35] (hot only on normal days)",
+          "correct": true,
+          "explanation": "Here the result depends on summer."
+        },
+        {
+          "id": "d",
+          "text": "[36, +∞] (always hot)",
+          "correct": true,
+          "explanation": "Hot in both seasons."
+        },
+        {
+          "id": "e",
+          "text": "[-50, 35] as one partition",
+          "correct": false,
+          "explanation": "Values 31 to 35 behave differently from 0 on normal days, so they need their own partition."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "temp has 4 partitions and summer has 2 (true, false).",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q02",
+      "topic": "Combining partitions",
+      "prompt": "A weather station has the method\n  boolean isHot(int temp, boolean summer)\nOn normal days a temperature above 30 counts as hot. In summer, only temperatures above 35 count as hot. Values below -50 mean the sensor is broken; then the method throws an exception.\n\nHow many partitions are there in total after combining the partitions of temp and summer, without merging any?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8",
+          "correct": true,
+          "explanation": "4 partitions of temp x 2 values of summer = 8."
+        },
+        {
+          "id": "b",
+          "text": "6",
+          "correct": false,
+          "explanation": "That is the count after merging partitions where summer does not matter; the question says without merging."
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "correct": false,
+          "explanation": "The boolean doubles the count."
+        },
+        {
+          "id": "d",
+          "text": "16",
+          "correct": false,
+          "explanation": "Partitions are multiplied, not squared."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q03",
+      "topic": "Merging partitions",
+      "prompt": "A weather station has the method\n  boolean isHot(int temp, boolean summer)\nOn normal days a temperature above 30 counts as hot. In summer, only temperatures above 35 count as hot. Values below -50 mean the sensor is broken; then the method throws an exception.\n\nFor which temp partitions does summer change the result, and how many partitions remain after merging redundant ones?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only [31, 35] depends on summer",
+          "correct": true,
+          "explanation": "Below -50 is always an exception, -50..30 is never hot, 36+ is always hot."
+        },
+        {
+          "id": "b",
+          "text": "5 partitions remain: 3 temp partitions on their own + [31, 35] x {true, false}",
+          "correct": true,
+          "explanation": "3 + 2 = 5."
+        },
+        {
+          "id": "c",
+          "text": "6 partitions remain",
+          "correct": false,
+          "explanation": "Only one temp partition needs both values of summer."
+        },
+        {
+          "id": "d",
+          "text": "[36, +∞] depends on summer as well",
+          "correct": false,
+          "explanation": "36 and above are hot in both seasons."
+        }
+      ],
+      "difficulty": "hard",
+      "explanation": "A common strategy from the lecture: test exceptional behaviour only once and don't combine it with all other partitions.",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q04",
+      "topic": "Boundary value analysis",
+      "prompt": "The station drops the season parameter:\n  boolean isHot2(int temp)  behaves like isHot(temp, false):\n  temp < -50 -> exception, -50..30 -> false, above 30 -> true.\nWhich set is a minimal boundary-value test suite?",
+      "options": [
+        {
+          "id": "a",
+          "text": "temp = -51, -50, 30, 31",
+          "correct": true,
+          "explanation": "Two boundaries, each tested with an on point and an off point on the other side: -51 | -50 and 30 | 31."
+        },
+        {
+          "id": "b",
+          "text": "temp = -50, 30",
+          "correct": false,
+          "explanation": "Only one side of each boundary is tested; a > vs >= mistake could go unnoticed."
+        },
+        {
+          "id": "c",
+          "text": "temp = -52, -51, -50, -49, 29, 30, 31, 32",
+          "correct": false,
+          "explanation": "Points further away than the closest off point are redundant; the exam deducts points for redundant tests."
+        },
+        {
+          "id": "d",
+          "text": "temp = -51, 0, 31",
+          "correct": false,
+          "explanation": "0 is an in-point, not a boundary point; and 30 and -50 are missing."
+        }
+      ],
+      "difficulty": "hard",
+      "explanation": "isHot2 has 3 partitions ([-∞, -51], [-50, 30], [31, +∞]) and 2 boundaries, so 4 tests.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q05",
+      "topic": "On and off points",
+      "prompt": "Which on/off points are correct according to the lecture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "x >= 10: on point 10, off point 9",
+          "correct": true,
+          "explanation": "10 makes the condition true; 9 is the closest value making it false."
+        },
+        {
+          "id": "b",
+          "text": "x > 10: on point 10, off point 11",
+          "correct": true,
+          "explanation": "The on point is the value in the condition (10, here false); the off point is the closest value in the other partition (11, true)."
+        },
+        {
+          "id": "c",
+          "text": "x == 10: on point 10, off points 9 and 11",
+          "correct": true,
+          "explanation": "Equality has neighbours on both sides."
+        },
+        {
+          "id": "d",
+          "text": "x < 25: on point 24, off point 25",
+          "correct": false,
+          "explanation": "The on point is always the value on the boundary itself: 25 (false). The off point is 24 (true)."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "theory"
+      ]
+    },
+    {
+      "id": "q06",
+      "topic": "Boundary with decimals",
+      "prompt": "A thermostat returns true if 20.0 <= celsius <= 25.0. The sensor measures with one decimal place.\nWhich values form the on and off points?",
+      "options": [
+        {
+          "id": "a",
+          "text": "On points 20.0 and 25.0",
+          "correct": true,
+          "explanation": "Both are on the boundaries (and return true)."
+        },
+        {
+          "id": "b",
+          "text": "Off points 19.9 and 25.1",
+          "correct": true,
+          "explanation": "The closest representable values outside the range, given one decimal place."
+        },
+        {
+          "id": "c",
+          "text": "Off points 19.0 and 26.0",
+          "correct": false,
+          "explanation": "With one decimal place the closest neighbours are 0.1 away."
+        },
+        {
+          "id": "d",
+          "text": "A random property test over [20.0, 25.0] also tries the off points",
+          "correct": false,
+          "explanation": "Values outside the range are never generated, so the off points are not tested."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q07",
+      "topic": "Minimal boundary suite",
+      "prompt": "A museum computes\n  int ticket(int age, boolean student)\nage < 0 throws an exception. Ages 0..5 are free (0). Ages 6..17 pay 8. Ages 18..64 pay 15, or 10 if student. Ages 65 and above pay 10.\n\nHow many tests does a boundary value analysis on age need (on + closest off point per boundary, no duplicates)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "8: -1, 0, 5, 6, 17, 18, 64, 65",
+          "correct": true,
+          "explanation": "Four boundaries (between 5 partitions), each with its on and off point."
+        },
+        {
+          "id": "b",
+          "text": "5: one value per partition",
+          "correct": false,
+          "explanation": "That is partition testing, not boundary testing."
+        },
+        {
+          "id": "c",
+          "text": "4: 0, 6, 18, 65",
+          "correct": false,
+          "explanation": "Each boundary needs both sides."
+        },
+        {
+          "id": "d",
+          "text": "10: including 100 and -100",
+          "correct": false,
+          "explanation": "Extreme values are not boundaries here and would be redundant."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ex2"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q08",
+      "topic": "Merging partitions",
+      "prompt": "A museum computes\n  int ticket(int age, boolean student)\nage < 0 throws an exception. Ages 0..5 are free (0). Ages 6..17 pay 8. Ages 18..64 pay 15, or 10 if student. Ages 65 and above pay 10.\n\nAfter combining the age and student partitions and merging the ones where student does not matter, how many partitions remain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6",
+          "correct": true,
+          "explanation": "age has 5 partitions; only [18, 64] depends on student. 4 + 2 = 6."
+        },
+        {
+          "id": "b",
+          "text": "10",
+          "correct": false,
+          "explanation": "That is 5 x 2 without merging."
+        },
+        {
+          "id": "c",
+          "text": "5",
+          "correct": false,
+          "explanation": "[18, 64] needs both student values."
+        },
+        {
+          "id": "d",
+          "text": "7",
+          "correct": false,
+          "explanation": "Exception partition [-∞, -1] is also merged (tested once)."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ex2"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q09",
+      "topic": "The 7-step approach",
+      "prompt": "Which is the correct order of the lecture's specification-based testing steps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Understand the requirement, explore the program, identify partitions, analyse boundaries, devise tests, automate tests, augment the test suite",
+          "correct": true,
+          "explanation": "That is the 7-step approach."
+        },
+        {
+          "id": "b",
+          "text": "Identify partitions, understand the requirement, automate tests, analyse boundaries, explore the program, devise tests, augment",
+          "correct": false,
+          "explanation": "You need to understand the requirement first."
+        },
+        {
+          "id": "c",
+          "text": "Write code, measure coverage, add tests for uncovered lines",
+          "correct": false,
+          "explanation": "That describes structural testing."
+        },
+        {
+          "id": "d",
+          "text": "Understand the requirement, devise tests, identify partitions, analyse boundaries, explore the program, automate, augment",
+          "correct": false,
+          "explanation": "Partitions and boundaries come before devising tests."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q10",
+      "topic": "Identifying partitions",
+      "prompt": "For a method substringsBetween(String str, String open, String close), which partition ideas does the lecture suggest?",
+      "options": [
+        {
+          "id": "a",
+          "text": "For each string input on its own: null, empty, length 1, length > 1",
+          "correct": true,
+          "explanation": "Look at each input individually."
+        },
+        {
+          "id": "b",
+          "text": "Combinations: str contains neither tag, only open, only close, both, both several times",
+          "correct": true,
+          "explanation": "Look at how inputs interact."
+        },
+        {
+          "id": "c",
+          "text": "Outputs: null array, empty array, single item, multiple items",
+          "correct": true,
+          "explanation": "Look at all kinds of outputs."
+        },
+        {
+          "id": "d",
+          "text": "Always combine every partition with every other, e.g. all 4 x 4 x 4 x 5 = 320 tests",
+          "correct": false,
+          "explanation": "The lecture says to decide pragmatically which partitions to combine; e.g. test exceptional cases like null only once."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q11",
+      "topic": "Spec-based testing theory",
+      "prompt": "Which statements about specification-based testing are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It uses the program requirements as testing input",
+          "correct": true,
+          "explanation": "Definition from the lecture."
+        },
+        {
+          "id": "b",
+          "text": "Once in testing mode, it is recommended to use it first",
+          "correct": true,
+          "explanation": "Structural testing then complements it."
+        },
+        {
+          "id": "c",
+          "text": "Two inputs are equivalent if the program is expected to behave the same way for them",
+          "correct": true,
+          "explanation": "That is an equivalence class (partition)."
+        },
+        {
+          "id": "d",
+          "text": "Exploring the program (calling it with inputs) is already testing",
+          "correct": false,
+          "explanation": "Exploring builds a mental model; the lecture explicitly says it is not yet testing."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      }
+    },
+    {
+      "id": "q12",
+      "topic": "Partitions with exceptions",
+      "prompt": "Shipping: int addShipping(int total, boolean express)\ntotal < 0 throws. Standard shipping costs 5, express 20. From 100 on, standard is free and express costs 10. From 200 on, all shipping is free.\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "total has 4 partitions: [-∞, -1], [0, 99], [100, 199], [200, +∞]",
+          "correct": true,
+          "explanation": "Each range behaves differently."
+        },
+        {
+          "id": "b",
+          "text": "express matters only for [0, 99] and [100, 199]",
+          "correct": true,
+          "explanation": "Below 0 is always an exception; from 200 on shipping is always free."
+        },
+        {
+          "id": "c",
+          "text": "After merging, there are 1 + 2 + 2 + 1 = 6 partitions",
+          "correct": true,
+          "explanation": "Exception once, two ranges x 2, the free range once."
+        },
+        {
+          "id": "d",
+          "text": "The minimal boundary tests for total are -1, 0, 99, 100, 199, 200",
+          "correct": true,
+          "explanation": "Three boundaries, each with an on and an off point."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ex2"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    }
+  ]
+}

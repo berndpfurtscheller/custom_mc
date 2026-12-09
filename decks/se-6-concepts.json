@@ -1,0 +1,1279 @@
+{
+  "formatVersion": 1,
+  "id": "se-6-concepts",
+  "course": "Software Engineering VU (194.020)",
+  "title": "Concepts: SDLC, requirements, testing principles, doubles, mutation",
+  "description": "Theory questions in the style of the exam's MC part: SDLC models, requirements, verification vs validation, testing principles, test levels and the pyramid, testability, TDD, property-based testing, test doubles, mutation testing and test code quality.",
+  "language": "en",
+  "createdAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "lec0",
+      "title": "Lecture 0: SDLC models, requirements elicitation, design intro",
+      "kind": "slides"
+    },
+    {
+      "id": "lec3",
+      "title": "Lecture 3: Effective testing, testability, TDD",
+      "kind": "slides"
+    },
+    {
+      "id": "lec4",
+      "title": "Lecture 4: Specification-based, boundary and control-flow (structural) testing",
+      "kind": "slides"
+    },
+    {
+      "id": "lec5",
+      "title": "Lecture 5: Data-flow coverage, property-based testing, test doubles",
+      "kind": "slides"
+    },
+    {
+      "id": "lec6",
+      "title": "Lecture 6: Integration/system testing, mutation testing, test code quality",
+      "kind": "slides"
+    },
+    {
+      "id": "ex1",
+      "title": "Examples 1 (requirements, Dafny, contracts)",
+      "kind": "other"
+    },
+    {
+      "id": "ex2",
+      "title": "Examples 2 (V&V, test levels, partitions, coverage)",
+      "kind": "other"
+    },
+    {
+      "id": "ue4",
+      "title": "Exercise sheet 4 (requirements, Dafny, contracts)",
+      "kind": "other"
+    },
+    {
+      "id": "ue5",
+      "title": "Exercise sheet 5 (testing principles, testability, coverage, MC/DC)",
+      "kind": "other"
+    },
+    {
+      "id": "ue6",
+      "title": "Exercise sheet 6 (data flow, PBT, doubles, mutation, test quality)",
+      "kind": "other"
+    },
+    {
+      "id": "exam23",
+      "title": "Past exam Test 2 Group A, WS2023 (task styles only)",
+      "kind": "other"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "Verification vs validation",
+      "prompt": "Ensuring that the system implements its requirements correctly is ...",
+      "options": [
+        {
+          "id": "a",
+          "text": "verification",
+          "correct": true,
+          "explanation": "Verification: 'are we building the system right?' Given a requirement, does the system implement it correctly?"
+        },
+        {
+          "id": "b",
+          "text": "validation",
+          "correct": false,
+          "explanation": "Validation asks whether we build the right system, i.e. whether it meets the users' real needs."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec3"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q02",
+      "topic": "Verification vs validation",
+      "prompt": "Which of these tasks are validation (rather than verification)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Showing prototypes to customers to clear up misunderstandings about the requirements",
+          "correct": true,
+          "explanation": "Checks whether the requirements capture what customers need."
+        },
+        {
+          "id": "b",
+          "text": "Checking whether the software meets the needs of its users",
+          "correct": true,
+          "explanation": "The core of validation."
+        },
+        {
+          "id": "c",
+          "text": "Formally proving the code correct against its specification in Dafny",
+          "correct": false,
+          "explanation": "That checks code against a specification: verification."
+        },
+        {
+          "id": "d",
+          "text": "Checking that the booking page loads within 3 seconds as the requirement states",
+          "correct": false,
+          "explanation": "Checking a stated (non-functional) requirement is verification."
+        },
+        {
+          "id": "e",
+          "text": "A tester notices that parents cannot book for their children, and no requirement covers this",
+          "correct": true,
+          "explanation": "The system works as specified, but the specification misses a real need."
+        },
+        {
+          "id": "f",
+          "text": "Two patients got the same slot although a requirement forbids it",
+          "correct": false,
+          "explanation": "A stated requirement is violated: a verification failure."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q03",
+      "topic": "Absence-of-errors fallacy",
+      "prompt": "What is the absence-of-errors fallacy?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Focusing on verification but not validation: a system can work flawlessly and still be useless",
+          "correct": true,
+          "explanation": "Principle 7: verification is not validation."
+        },
+        {
+          "id": "b",
+          "text": "Believing that testing can show the absence of bugs",
+          "correct": false,
+          "explanation": "That is principle 5 (testing shows the presence, not the absence, of bugs), a related but different point."
+        },
+        {
+          "id": "c",
+          "text": "Assuming bugs are evenly distributed",
+          "correct": false,
+          "explanation": "That is principle 4."
+        },
+        {
+          "id": "d",
+          "text": "Testing all inputs exhaustively",
+          "correct": false,
+          "explanation": "That is principle 1."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec3"
+      }
+    },
+    {
+      "id": "q04",
+      "topic": "Principles of testing",
+      "prompt": "Testing all possible inputs of a system component is ...",
+      "options": [
+        {
+          "id": "a",
+          "text": "typically not possible",
+          "correct": true,
+          "explanation": "Exhaustive testing is impossible: e.g. 300 boolean flags give 2^300 combinations; even an int and a short and a boolean give 2^49 inputs."
+        },
+        {
+          "id": "b",
+          "text": "always possible",
+          "correct": false,
+          "explanation": "Only in tiny special cases; in general the input space is far too large."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec3"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q05",
+      "topic": "Principles of testing",
+      "prompt": "Which are among the lecture's seven principles of software testing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Know when to stop testing, using adequacy criteria",
+          "correct": true,
+          "explanation": "Principle 2."
+        },
+        {
+          "id": "b",
+          "text": "Variability is important (pesticide paradox)",
+          "correct": true,
+          "explanation": "Principle 3: every technique leaves a residue of subtler bugs it cannot find."
+        },
+        {
+          "id": "c",
+          "text": "Bugs happen in some places more than others",
+          "correct": true,
+          "explanation": "Principle 4: e.g. a payment module vs a marketing module."
+        },
+        {
+          "id": "d",
+          "text": "Context is king",
+          "correct": true,
+          "explanation": "Principle 6: testing a mobile app differs from testing rocket software."
+        },
+        {
+          "id": "e",
+          "text": "Enough testing makes software 100% bug free",
+          "correct": false,
+          "explanation": "Principle 5 says the opposite."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec3"
+      }
+    },
+    {
+      "id": "q06",
+      "topic": "Testing techniques",
+      "prompt": "Writing test cases from the program requirements is called ... testing; writing them based on code coverage is called ... testing.",
+      "options": [
+        {
+          "id": "a",
+          "text": "specification-based; structural",
+          "correct": true,
+          "explanation": "Requirements -> specification-based. Code structure/coverage -> structural."
+        },
+        {
+          "id": "b",
+          "text": "structural; specification-based",
+          "correct": false,
+          "explanation": "Swapped."
+        },
+        {
+          "id": "c",
+          "text": "property-based; exhaustive",
+          "correct": false,
+          "explanation": "Property-based testing generates inputs to check properties; exhaustive means all inputs."
+        },
+        {
+          "id": "d",
+          "text": "exhaustive; property-based",
+          "correct": false,
+          "explanation": "Neither fits."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec4"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q07",
+      "topic": "Test doubles",
+      "prompt": "A test double that returns hard-coded answers is a ...",
+      "options": [
+        {
+          "id": "a",
+          "text": "stub",
+          "correct": true,
+          "explanation": "Stubs provide hard-coded answers and have no working implementation."
+        },
+        {
+          "id": "b",
+          "text": "fake object",
+          "correct": false,
+          "explanation": "A fake has a real, simplified working implementation (e.g. an in-memory list instead of a database)."
+        },
+        {
+          "id": "c",
+          "text": "spy",
+          "correct": false,
+          "explanation": "A spy wraps the real object and records interactions."
+        },
+        {
+          "id": "d",
+          "text": "dummy object",
+          "correct": false,
+          "explanation": "A dummy is passed but never used."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q08",
+      "topic": "Test doubles",
+      "prompt": "A test double that wraps a real implementation and records its interactions is a ...",
+      "options": [
+        {
+          "id": "a",
+          "text": "spy",
+          "correct": true,
+          "explanation": "Spies don't simulate the object; they wrap the real one and record calls."
+        },
+        {
+          "id": "b",
+          "text": "mock",
+          "correct": false,
+          "explanation": "A mock simulates the object (like a stub) and records interactions; it does not use the real implementation."
+        },
+        {
+          "id": "c",
+          "text": "stub",
+          "correct": false,
+          "explanation": "Stubs only return hard-coded answers."
+        },
+        {
+          "id": "d",
+          "text": "fake object",
+          "correct": false,
+          "explanation": "A fake is a simplified working replacement."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q09",
+      "topic": "Test doubles",
+      "prompt": "Tests of a tool rental shop. Which double fits?\n(1) The code needs today's date from the system clock; the test needs a fixed date.\n(2) The test checks that paying calls the bank's web service exactly once with the right amount.\n(3) A constructor requires a Supplier object that the tested code never uses.\n(4) A service makes many calls that add and change rentals; the real repository is a database server.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) stub",
+          "correct": true,
+          "explanation": "Return a hard-coded date; the clock is non-deterministic."
+        },
+        {
+          "id": "b",
+          "text": "(2) mock",
+          "correct": true,
+          "explanation": "You need to assert on the interaction (called once, with the right amount)."
+        },
+        {
+          "id": "c",
+          "text": "(3) dummy object",
+          "correct": true,
+          "explanation": "Passed only to fill the parameter."
+        },
+        {
+          "id": "d",
+          "text": "(4) fake object",
+          "correct": true,
+          "explanation": "An in-memory repository that really stores rentals across calls, replacing the slow external database."
+        },
+        {
+          "id": "e",
+          "text": "(4) dummy object",
+          "correct": false,
+          "explanation": "The repository is used heavily; a dummy would never be called."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "Test doubles",
+      "prompt": "When should a dependency be replaced with a stub or mock, according to the lecture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is too slow, like a web service or database",
+          "correct": true,
+          "explanation": "Slow suites get run less often."
+        },
+        {
+          "id": "b",
+          "text": "It depends on external infrastructure that is hard to set up",
+          "correct": true,
+          "explanation": "E.g. the IssuedInvoices database class."
+        },
+        {
+          "id": "c",
+          "text": "A situation is hard to simulate, like the dependency throwing an exception",
+          "correct": true,
+          "explanation": "Doubles can be told to throw."
+        },
+        {
+          "id": "d",
+          "text": "It behaves non-deterministically",
+          "correct": true,
+          "explanation": "Avoid flaky tests."
+        },
+        {
+          "id": "e",
+          "text": "Always, for every dependency, to make every test a unit test",
+          "correct": false,
+          "explanation": "Doubles make tests less realistic and couple them to the implementation; use them for the reasons above."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec5"
+      }
+    },
+    {
+      "id": "q11",
+      "topic": "Test doubles",
+      "prompt": "What are disadvantages of stubs and mocks?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tests become less realistic: production uses the real implementation",
+          "correct": true,
+          "explanation": "A changed contract of the real class can go unnoticed in the stubbed tests."
+        },
+        {
+          "id": "b",
+          "text": "Tests become more coupled to the production code",
+          "correct": true,
+          "explanation": "The test knows which methods are called, so refactoring forces test changes."
+        },
+        {
+          "id": "c",
+          "text": "They make tests slower",
+          "correct": false,
+          "explanation": "They usually make tests faster."
+        },
+        {
+          "id": "d",
+          "text": "The test can only fail because of a bug in the class under test",
+          "correct": false,
+          "explanation": "That is an advantage, not a disadvantage."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec5"
+      }
+    },
+    {
+      "id": "q12",
+      "topic": "Testing pyramid",
+      "prompt": "Which statements about the testing pyramid are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "From bottom to top: unit tests, integration tests, system tests, manual tests",
+          "correct": true,
+          "explanation": "The pyramid's layers."
+        },
+        {
+          "id": "b",
+          "text": "The size of a slice represents the relative number of tests at that level",
+          "correct": true,
+          "explanation": "Most tests should be unit tests."
+        },
+        {
+          "id": "c",
+          "text": "Higher levels are more realistic but slower, harder to write and control, and more flaky",
+          "correct": true,
+          "explanation": "The trade-off shown in the lecture."
+        },
+        {
+          "id": "d",
+          "text": "Manual tests are useless and should be replaced by automation",
+          "correct": false,
+          "explanation": "Manual tests typically focus on validation, e.g. exploratory use, which automation can't replace."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec3"
+      }
+    },
+    {
+      "id": "q13",
+      "topic": "Choosing a test level",
+      "prompt": "An e-commerce company found three bugs. Which is the best (cheapest adequate) test level for each?\n(1) The email service cannot retrieve some customer emails from the database component.\n(2) The address validation function rejects German addresses.\n(3) The function computing an order total gets the price wrong.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) integration testing",
+          "correct": true,
+          "explanation": "The bug is in the interaction between two components (email service and database)."
+        },
+        {
+          "id": "b",
+          "text": "(2) unit testing",
+          "correct": true,
+          "explanation": "A single function with clear inputs and outputs."
+        },
+        {
+          "id": "c",
+          "text": "(3) unit testing",
+          "correct": true,
+          "explanation": "Again one function; a unit test pins it down fast."
+        },
+        {
+          "id": "d",
+          "text": "(1) unit testing",
+          "correct": false,
+          "explanation": "Faking the database in a unit test would hide exactly this bug."
+        },
+        {
+          "id": "e",
+          "text": "(3) system testing",
+          "correct": false,
+          "explanation": "Possible, but much more expensive than needed."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q14",
+      "topic": "Choosing a test level",
+      "prompt": "A browser frees memory by unloading background tabs. Which test level fits?\n(1) A fake memory monitor always says 'low'; check that the tab chooser picks the least recently used tab.\n(2) Start the whole browser, fill memory, open all tabs, check which one reloads.\n(3) Ask the real memory monitor on a machine whose memory is almost full.\n(4) A tester uses 30 tabs for a day and notes whether unloading gets in the way.",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1) unit",
+          "correct": true,
+          "explanation": "One class, dependency faked."
+        },
+        {
+          "id": "b",
+          "text": "(2) system",
+          "correct": true,
+          "explanation": "The whole system, from the outside."
+        },
+        {
+          "id": "c",
+          "text": "(3) integration",
+          "correct": true,
+          "explanation": "Our code against an external party (the operating system)."
+        },
+        {
+          "id": "d",
+          "text": "(4) manual",
+          "correct": true,
+          "explanation": "Human exploration, focused on validation."
+        },
+        {
+          "id": "e",
+          "text": "(1) integration",
+          "correct": false,
+          "explanation": "No external party runs for real; it's a unit test."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q15",
+      "topic": "Unit tests",
+      "prompt": "Which are pros and cons of unit tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pro: fast, easy to control and easy to write",
+          "correct": true,
+          "explanation": "From the lecture."
+        },
+        {
+          "id": "b",
+          "text": "Con: they lack reality; some bugs only appear when components interact",
+          "correct": true,
+          "explanation": "E.g. multithreaded code."
+        },
+        {
+          "id": "c",
+          "text": "Con: they need complicated setup with databases",
+          "correct": false,
+          "explanation": "That is typical for larger tests."
+        },
+        {
+          "id": "d",
+          "text": "Pro: they fit how developers build features from separate units",
+          "correct": true,
+          "explanation": "Why the lecture favors unit tests."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec3"
+      }
+    },
+    {
+      "id": "q16",
+      "topic": "Testability",
+      "prompt": "Which design choices improve testability?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Separating domain code from infrastructure code (hexagonal architecture / ports and adapters)",
+          "correct": true,
+          "explanation": "The domain depends on ports (interfaces); adapters implement them for real infrastructure."
+        },
+        {
+          "id": "b",
+          "text": "Dependency injection via constructor or setters",
+          "correct": true,
+          "explanation": "Lets tests pass fakes or stubs instead of real dependencies."
+        },
+        {
+          "id": "c",
+          "text": "Creating dependencies with 'new' inside the class",
+          "correct": false,
+          "explanation": "Hard-wired dependencies can't be replaced in tests."
+        },
+        {
+          "id": "d",
+          "text": "Depending on abstractions rather than concrete low-level modules (dependency inversion)",
+          "correct": true,
+          "explanation": "High-level modules should depend on interfaces."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec3"
+      }
+    },
+    {
+      "id": "q17",
+      "topic": "Hexagonal architecture",
+      "prompt": "In hexagonal architecture, what are ports and adapters?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Ports are interfaces that define what the infrastructure can do for the domain",
+          "correct": true,
+          "explanation": "The domain only depends on ports."
+        },
+        {
+          "id": "b",
+          "text": "Adapters implement the ports and know how to talk to the real infrastructure",
+          "correct": true,
+          "explanation": "E.g. a database adapter or a web API adapter."
+        },
+        {
+          "id": "c",
+          "text": "Adapters contain the main business logic",
+          "correct": false,
+          "explanation": "Business logic lives in the domain."
+        },
+        {
+          "id": "d",
+          "text": "Testing the adapters' communication with external systems is done with integration tests",
+          "correct": true,
+          "explanation": "Domain logic is unit-tested with fake ports."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec3"
+      }
+    },
+    {
+      "id": "q18",
+      "topic": "TDD",
+      "prompt": "What is the TDD cycle, and what are its benefits?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Write a failing test for the next small feature, implement it so the test passes, then refactor",
+          "correct": true,
+          "explanation": "Red, green, refactor."
+        },
+        {
+          "id": "b",
+          "text": "Tests act as executable requirements",
+          "correct": true,
+          "explanation": "You look at requirements first."
+        },
+        {
+          "id": "c",
+          "text": "It gives feedback about design, because the test is the code's first client",
+          "correct": true,
+          "explanation": "If the test is hard to write, the design may be poor."
+        },
+        {
+          "id": "d",
+          "text": "Tests are written after the whole feature is finished",
+          "correct": false,
+          "explanation": "That is the opposite of TDD."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec3"
+      }
+    },
+    {
+      "id": "q19",
+      "topic": "Requirements",
+      "prompt": "Which requirements are non-functional?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A user gets search results within 2 seconds",
+          "correct": true,
+          "explanation": "Performance."
+        },
+        {
+          "id": "b",
+          "text": "The stored data is encrypted with a specific algorithm",
+          "correct": true,
+          "explanation": "A design constraint / security quality."
+        },
+        {
+          "id": "c",
+          "text": "A user can search for products by name and brand",
+          "correct": false,
+          "explanation": "Functionality: what the system does."
+        },
+        {
+          "id": "d",
+          "text": "When the emergency stop is pressed, every machine shuts down",
+          "correct": false,
+          "explanation": "Describes behaviour: functional."
+        },
+        {
+          "id": "e",
+          "text": "The website is usable without a mouse",
+          "correct": true,
+          "explanation": "Usability/accessibility quality."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "ex1"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q20",
+      "topic": "Requirements",
+      "prompt": "Which types of non-functional requirements does the lecture distinguish?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Performance (speed, availability, response time, recovery time)",
+          "correct": true,
+          "explanation": "E.g. 95% of requests in under 1 second."
+        },
+        {
+          "id": "b",
+          "text": "Design constraints (standards, operating environment, legal requirements)",
+          "correct": true,
+          "explanation": "E.g. licensing or certification."
+        },
+        {
+          "id": "c",
+          "text": "Quality (portability, maintainability, security)",
+          "correct": true,
+          "explanation": "The third type."
+        },
+        {
+          "id": "d",
+          "text": "External interfaces",
+          "correct": false,
+          "explanation": "External interfaces are part of the functional requirements."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec0"
+      }
+    },
+    {
+      "id": "q21",
+      "topic": "Requirement quality",
+      "prompt": "\"The system shall be usable by elderly people.\" Which quality criteria does this violate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Verifiability",
+          "correct": true,
+          "explanation": "No repeatable test can show it is fulfilled."
+        },
+        {
+          "id": "b",
+          "text": "Clarity (unambiguity)",
+          "correct": true,
+          "explanation": "'Usable' can be read in many ways. Better: 'Text shall appear in letters at least 1 cm high'."
+        },
+        {
+          "id": "c",
+          "text": "Consistency",
+          "correct": false,
+          "explanation": "Consistency is about requirements contradicting each other; a single requirement doesn't."
+        },
+        {
+          "id": "d",
+          "text": "Traceability",
+          "correct": false,
+          "explanation": "Traceability is about linking features to functional requirements, not the problem here."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec0"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q22",
+      "topic": "Requirement quality",
+      "prompt": "Which statements match the lecture's quality criteria for requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Completeness: all possible scenarios are described, including exceptional behaviour",
+          "correct": true,
+          "explanation": "Definition."
+        },
+        {
+          "id": "b",
+          "text": "Realism: the requirements can be implemented and delivered",
+          "correct": true,
+          "explanation": "E.g. 'the product shall be error-free' is not realistic."
+        },
+        {
+          "id": "c",
+          "text": "Correctness: the requirements represent the client's view",
+          "correct": true,
+          "explanation": "Definition."
+        },
+        {
+          "id": "d",
+          "text": "'Synchronisation should be fast and never fail' is a high-quality requirement",
+          "correct": false,
+          "explanation": "'Fast' is unclear and not verifiable, 'never fail' is not realistic."
+        },
+        {
+          "id": "e",
+          "text": "Consistency: requirements do not contradict each other",
+          "correct": true,
+          "explanation": "Definition."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue4"
+      }
+    },
+    {
+      "id": "q23",
+      "topic": "Requirements elicitation",
+      "prompt": "Which statements about scenarios and use cases are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A scenario describes what concrete people do and experience as they use the system",
+          "correct": true,
+          "explanation": "E.g. 'Alice scans her library card, then the book ...'."
+        },
+        {
+          "id": "b",
+          "text": "A use case is a list of steps describing the interaction between an actor and the system to achieve a goal",
+          "correct": true,
+          "explanation": "Definition from the lecture."
+        },
+        {
+          "id": "c",
+          "text": "Actors represent roles: kinds of users, external systems or the physical environment",
+          "correct": true,
+          "explanation": "Not individual people."
+        },
+        {
+          "id": "d",
+          "text": "Requirements describe how the system is implemented",
+          "correct": false,
+          "explanation": "Requirements describe the what, not the how."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec0"
+      }
+    },
+    {
+      "id": "q24",
+      "topic": "SDLC models",
+      "prompt": "Which statements about SDLC models are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Waterfall: sequential, non-overlapping stages that are frozen when finished",
+          "correct": true,
+          "explanation": "No backsteps to correct mistakes."
+        },
+        {
+          "id": "b",
+          "text": "Waterfall works well when requirements are clear upfront",
+          "correct": true,
+          "explanation": "Its main pro; the con is that the product may not match the client's needs."
+        },
+        {
+          "id": "c",
+          "text": "XP: stages happen simultaneously and requirements are re-prioritised",
+          "correct": true,
+          "explanation": "Agile model with continuous testing and customer involvement."
+        },
+        {
+          "id": "d",
+          "text": "XP is best suited for very large projects with many stakeholders",
+          "correct": false,
+          "explanation": "Best for small to medium projects; prioritising with many stakeholders is hard."
+        },
+        {
+          "id": "e",
+          "text": "All models share the same goals: manage risks and produce high-quality software",
+          "correct": true,
+          "explanation": "From the summary slide."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec0"
+      }
+    },
+    {
+      "id": "q25",
+      "topic": "Property-based testing",
+      "prompt": "Which statements about property-based testing (e.g. jqwik) are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "You define properties the program must satisfy, and the framework generates many inputs looking for a counterexample",
+          "correct": true,
+          "explanation": "In contrast to example-based tests, which pick one concrete input."
+        },
+        {
+          "id": "b",
+          "text": "It explores the input domain better than example-based tests",
+          "correct": true,
+          "explanation": "A pro from the lecture."
+        },
+        {
+          "id": "c",
+          "text": "It is simpler to write than example-based tests",
+          "correct": false,
+          "explanation": "It is more complex and needs creativity and practice."
+        },
+        {
+          "id": "d",
+          "text": "Restricting the generated range too much (e.g. @FloatRange(max = 100f) for grades up to 10) is a common issue",
+          "correct": true,
+          "explanation": "It distorts the distribution or misses boundaries."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec5"
+      }
+    },
+    {
+      "id": "q26",
+      "topic": "Property-based testing",
+      "prompt": "Which are the three common issues of property-based tests named in the lecture?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Generating data may be expensive or impossible",
+          "correct": true,
+          "explanation": "E.g. 10 unique elements from a range of only 2 to 8."
+        },
+        {
+          "id": "b",
+          "text": "Failing to express the boundaries of a property",
+          "correct": true,
+          "explanation": "Frameworks mix in edge cases only if the property's bounds are stated correctly."
+        },
+        {
+          "id": "c",
+          "text": "Ensuring the inputs are fairly distributed among all options",
+          "correct": true,
+          "explanation": "Filtering or manipulating generated data can skew the distribution."
+        },
+        {
+          "id": "d",
+          "text": "Property tests cannot be automated",
+          "correct": false,
+          "explanation": "They are automated; the framework runs them many times."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "lec5"
+      }
+    },
+    {
+      "id": "q27",
+      "topic": "Mutation testing",
+      "prompt": "int bonus(int sales) {\n  if (sales >= 100) return 10;\n  return 0;\n}\nTests: bonus(150) == 10 and bonus(50) == 0.\nMutants: M1: >= becomes >   M2: return 10 becomes return 0   M3: return 0 becomes return 1\n\nWhich statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "M1 survives",
+          "correct": true,
+          "explanation": "150 > 100 and 50 > 100 give the same results as with >=. Only sales = 100 tells them apart."
+        },
+        {
+          "id": "b",
+          "text": "M2 and M3 are killed",
+          "correct": true,
+          "explanation": "bonus(150) returns 0 under M2; bonus(50) returns 1 under M3."
+        },
+        {
+          "id": "c",
+          "text": "The mutation score is 2/3 (67%)",
+          "correct": true,
+          "explanation": "Killed / total mutants."
+        },
+        {
+          "id": "d",
+          "text": "Adding bonus(100) == 10 raises the score to 100%",
+          "correct": true,
+          "explanation": "It kills M1 (returns 0 under >)."
+        },
+        {
+          "id": "e",
+          "text": "Because the tests have 100% branch coverage, all mutants must be killed",
+          "correct": false,
+          "explanation": "Coverage and mutation score differ; that is why mutation testing reveals extra weaknesses."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q28",
+      "topic": "Mutation testing",
+      "prompt": "Which statements about mutation testing are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A mutant is killed if the test suite fails on it",
+          "correct": true,
+          "explanation": "Definition."
+        },
+        {
+          "id": "b",
+          "text": "An equivalent mutant behaves exactly like the original, so no test can kill it",
+          "correct": true,
+          "explanation": "E.g. i = 2; if (i >= 0) vs if (i > 0)."
+        },
+        {
+          "id": "c",
+          "text": "A surviving mutant always means the program has a bug",
+          "correct": false,
+          "explanation": "It shows a weakness in the tests (or an equivalent mutant), not a bug in the program."
+        },
+        {
+          "id": "d",
+          "text": "It is very costly: many mutants, each run against the whole test suite",
+          "correct": true,
+          "explanation": "Tip: apply it to small, sensitive parts."
+        },
+        {
+          "id": "e",
+          "text": "The coupling effect says that complex bugs are combinations of small bugs, so catching simple bugs helps catch complex ones",
+          "correct": true,
+          "explanation": "One of the two assumptions; the other is the competent programmer hypothesis."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec6"
+      }
+    },
+    {
+      "id": "q29",
+      "topic": "Test code quality",
+      "prompt": "class PlaylistTest {\n  static Playlist shared = new Playlist();\n  @Test void addSong() { shared.add(\"Rain\", 200); assertEquals(1, shared.size()); }\n  @Test void totalOfSong() { assertEquals(200, shared.totalSeconds()); } // needs addSong first!\n  @Test void emptyPlaylist() { new Playlist().totalSeconds(); }\n}\nWhich problems are there?",
+      "options": [
+        {
+          "id": "a",
+          "text": "addSong and totalOfSong are not independent and isolated: they share state and depend on execution order",
+          "correct": true,
+          "explanation": "Each test should set up the state it needs and clean it up."
+        },
+        {
+          "id": "b",
+          "text": "emptyPlaylist has no assertion, so it never breaks if the behaviour changes",
+          "correct": true,
+          "explanation": "Weak/missing assertions: it only checks that no exception is thrown."
+        },
+        {
+          "id": "c",
+          "text": "The tests may become flaky if run in another order or alone",
+          "correct": true,
+          "explanation": "totalOfSong fails when run alone."
+        },
+        {
+          "id": "d",
+          "text": "The tests are too fast",
+          "correct": false,
+          "explanation": "Speed is a virtue."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q30",
+      "topic": "Flaky tests",
+      "prompt": "Which statements about flaky tests are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A flaky test sometimes passes and sometimes fails without any change to the code",
+          "correct": true,
+          "explanation": "Definition."
+        },
+        {
+          "id": "b",
+          "text": "Causes include shared or external resources, improper time-outs and hidden interactions between tests",
+          "correct": true,
+          "explanation": "From the lecture."
+        },
+        {
+          "id": "c",
+          "text": "They can be worse than no test, because developers stop trusting the suite and deploy despite failures",
+          "correct": true,
+          "explanation": "That is the main harm."
+        },
+        {
+          "id": "d",
+          "text": "System tests are usually less flaky than unit tests",
+          "correct": false,
+          "explanation": "Larger tests are more flaky."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec6"
+      }
+    },
+    {
+      "id": "q31",
+      "topic": "Larger tests",
+      "prompt": "When does the lecture recommend writing integration or system tests?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When behaviour emerges from many classes working together, e.g. a shopping cart's final price",
+          "correct": true,
+          "explanation": "Exercise the most important behaviour in larger tests."
+        },
+        {
+          "id": "b",
+          "text": "When the class is a plugin in a larger architecture that calls it",
+          "correct": true,
+          "explanation": "E.g. an IDE plugin."
+        },
+        {
+          "id": "c",
+          "text": "For every behaviour, instead of unit tests",
+          "correct": false,
+          "explanation": "Exercise everything at the unit level, and only the most important behaviour in larger tests."
+        },
+        {
+          "id": "d",
+          "text": "After a cost/benefit analysis: a good test is cheap to write but finds important bugs",
+          "correct": true,
+          "explanation": "The testing mantra."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec6"
+      }
+    },
+    {
+      "id": "q32",
+      "topic": "Coverage and AI-written tests",
+      "prompt": "An AI wrote this test by running the code and copying the output:\n  p.add(\"A\", 200); p.add(\"B\", 100);\n  assertEquals(200, p.totalSeconds());\nThe suite has 100% branch coverage and a 100% mutation score. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The test is wrong: the total of 200 and 100 seconds should be 300",
+          "correct": true,
+          "explanation": "The code has a bug, and the test enshrines it."
+        },
+        {
+          "id": "b",
+          "text": "Neither coverage nor mutation score can show this, because both measure the tests against the existing code, not against the requirement",
+          "correct": true,
+          "explanation": "A test can kill mutants by asserting the current (buggy) output."
+        },
+        {
+          "id": "c",
+          "text": "These measures help with verification but cannot replace checking expected values against the specification",
+          "correct": true,
+          "explanation": "Expected outputs must come from the requirement (an oracle), not from running the code."
+        },
+        {
+          "id": "d",
+          "text": "A 100% mutation score proves the code is correct",
+          "correct": false,
+          "explanation": "It measures the fault-detection ability of the tests relative to the code as written."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    }
+  ]
+}

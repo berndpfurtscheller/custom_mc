@@ -94,7 +94,7 @@ button.link.danger { color: var(--wrong); }
 .progress { height: 4px; background: var(--border); border-radius: 2px; margin: 8px 0 16px; overflow: hidden; }
 .progress div { height: 100%; background: var(--accent); transition: width 0.2s; }
 .topic { margin: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.prompt { font-size: 1.2rem; margin: 4px 0 4px; }
+.prompt { font-size: 1.2rem; margin: 4px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .option {
   display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
@@ -124,7 +124,7 @@ button.link.danger { color: var(--wrong); }
 .errors li { font-family: ui-monospace, monospace; font-size: 0.85rem; margin-top: 4px; word-break: break-word; }
 
 .score { font-size: 2.4rem; font-weight: 700; margin: 8px 0 0; }
-.review-prompt { margin: 0 0 8px; font-weight: 600; }
+.review-prompt { margin: 0 0 8px; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
 .review-options li { padding: 3px 0; }
 .review-options li.mistake { color: var(--wrong); font-weight: 600; }
 .tag {

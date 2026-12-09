@@ -1,0 +1,587 @@
+{
+  "formatVersion": 1,
+  "id": "se-3-dataflow-coverage",
+  "course": "Software Engineering VU (194.020)",
+  "title": "Exam practice 3: Data-flow coverage (reaching definitions, DU pairs)",
+  "description": "Exam-style tasks on definitions and uses, reaching-definitions tables, DU pairs, defCover/useCover instrumentation and DU-pairs coverage.",
+  "language": "en",
+  "createdAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "lec5",
+      "title": "Lecture 5: Data-flow coverage, property-based testing, test doubles",
+      "kind": "slides"
+    },
+    {
+      "id": "ue6",
+      "title": "Exercise sheet 6 (data flow, PBT, doubles, mutation, test quality)",
+      "kind": "other"
+    },
+    {
+      "id": "exam23",
+      "title": "Past exam Test 2 Group A, WS2023 (task styles only)",
+      "kind": "other"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "topic": "Definitions and uses",
+      "prompt": "int f(int n) {\n  int r = 1;              // BB1\n  while (n > 1) {         // BB2: b1 = n > 1\n    if (n % 2 == 0) {     // BB3: b2 = n % 2 == 0\n      r = r * 2;          // BB4\n    }\n    n = n - 1;            // BB5\n  }\n  return r;               // BB6\n}\nEdges: 1->2, 2->3 (b1), 2->6 (!b1), 3->4 (b2), 3->5 (!b2), 4->5, 5->2.\n\nFor variable r, which blocks are definitions and which are uses?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Definitions: BB1 and BB4",
+          "correct": true,
+          "explanation": "r is assigned in 'r = 1' and in 'r = r * 2'."
+        },
+        {
+          "id": "b",
+          "text": "Uses: BB4 and BB6",
+          "correct": true,
+          "explanation": "'r * 2' reads r, and 'return r' reads r."
+        },
+        {
+          "id": "c",
+          "text": "BB2 is a use of r",
+          "correct": false,
+          "explanation": "The loop guard reads n, not r."
+        },
+        {
+          "id": "d",
+          "text": "BB4 is only a definition, not a use",
+          "correct": false,
+          "explanation": "r = r * 2 first reads r, then writes it: BB4 is both a use and a definition."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q02",
+      "topic": "Reaching definitions",
+      "prompt": "int f(int n) {\n  int r = 1;              // BB1\n  while (n > 1) {         // BB2: b1 = n > 1\n    if (n % 2 == 0) {     // BB3: b2 = n % 2 == 0\n      r = r * 2;          // BB4\n    }\n    n = n - 1;            // BB5\n  }\n  return r;               // BB6\n}\nEdges: 1->2, 2->3 (b1), 2->6 (!b1), 3->4 (b2), 3->5 (!b2), 4->5, 5->2.\n\nWhat are the final values of the reaching-definitions analysis for r?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reach(2) = {r1, r4}",
+          "correct": true,
+          "explanation": "Predecessors of 2 are 1 (ReachOut {r1}) and 5 (ReachOut {r1, r4})."
+        },
+        {
+          "id": "b",
+          "text": "Reach(4) = {r1, r4} and ReachOut(4) = {r4}",
+          "correct": true,
+          "explanation": "BB4 kills r1 and generates r4."
+        },
+        {
+          "id": "c",
+          "text": "Reach(6) = {r1}",
+          "correct": false,
+          "explanation": "BB6 is reached from BB2, where both r1 and r4 can reach (after at least one even n in the loop)."
+        },
+        {
+          "id": "d",
+          "text": "ReachOut(1) = {r1}",
+          "correct": true,
+          "explanation": "Reach(1) is empty; BB1 generates r1."
+        },
+        {
+          "id": "e",
+          "text": "Reach(5) = {r4}",
+          "correct": false,
+          "explanation": "BB5 is reached from 3 (r1 or r4) and from 4 (r4): {r1, r4}."
+        }
+      ],
+      "difficulty": "hard",
+      "explanation": "ReachOut(n) = (Reach(n) \\ kill(n)) ∪ gen(n), and Reach(n) is the union of ReachOut over n's predecessors. Iterate until nothing changes.",
+      "source": {
+        "ref": "lec5"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q03",
+      "topic": "Reaching definitions",
+      "prompt": "int f(int n) {\n  int r = 1;              // BB1\n  while (n > 1) {         // BB2: b1 = n > 1\n    if (n % 2 == 0) {     // BB3: b2 = n % 2 == 0\n      r = r * 2;          // BB4\n    }\n    n = n - 1;            // BB5\n  }\n  return r;               // BB6\n}\nEdges: 1->2, 2->3 (b1), 2->6 (!b1), 3->4 (b2), 3->5 (!b2), 4->5, 5->2.\n\nThe worklist algorithm starts with all ReachOut sets empty and processes the blocks in order 1, 2, 3, ... What is Reach(2) the first time BB2 is processed, and why is that not final?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{r1}, because ReachOut(5) is still empty at that moment",
+          "correct": true,
+          "explanation": "BB5 has not been processed yet. Once BB4/BB5 add r4, ReachOut(5) changes, BB2 is put back on the worklist and becomes {r1, r4}."
+        },
+        {
+          "id": "b",
+          "text": "{r1, r4}, final immediately",
+          "correct": false,
+          "explanation": "r4 can only arrive via the back edge 5 -> 2, which has not been computed yet."
+        },
+        {
+          "id": "c",
+          "text": "{} because BB2 defines nothing",
+          "correct": false,
+          "explanation": "Reach is about what flows in from predecessors, not what the block defines."
+        },
+        {
+          "id": "d",
+          "text": "The algorithm only ever processes each block once",
+          "correct": false,
+          "explanation": "Blocks are re-added to the worklist whenever a predecessor's ReachOut changes (fixpoint iteration)."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q04",
+      "topic": "DU pairs",
+      "prompt": "int f(int n) {\n  int r = 1;              // BB1\n  while (n > 1) {         // BB2: b1 = n > 1\n    if (n % 2 == 0) {     // BB3: b2 = n % 2 == 0\n      r = r * 2;          // BB4\n    }\n    n = n - 1;            // BB5\n  }\n  return r;               // BB6\n}\nEdges: 1->2, 2->3 (b1), 2->6 (!b1), 3->4 (b2), 3->5 (!b2), 4->5, 5->2.\n\nWhich are the DU pairs of r?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1, 4)",
+          "correct": true,
+          "explanation": "r1 reaches the use in BB4 on the first even n."
+        },
+        {
+          "id": "b",
+          "text": "(4, 4)",
+          "correct": true,
+          "explanation": "Def in BB4 reaches the use in BB4 in a later iteration via 5 -> 2 -> 3 -> 4 without another definition."
+        },
+        {
+          "id": "c",
+          "text": "(1, 6)",
+          "correct": true,
+          "explanation": "If the loop never runs r = r * 2 (e.g. n = 1), r1 reaches the return."
+        },
+        {
+          "id": "d",
+          "text": "(4, 6)",
+          "correct": true,
+          "explanation": "After any even n, r4 reaches the return."
+        },
+        {
+          "id": "e",
+          "text": "(1, 2)",
+          "correct": false,
+          "explanation": "BB2 does not use r."
+        }
+      ],
+      "difficulty": "medium",
+      "explanation": "DU pairs = {(d, u) | u uses r and r_d ∈ Reach(u)}. Reach(4) = Reach(6) = {r1, r4}, giving 4 pairs.",
+      "source": {
+        "ref": "lec5"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q05",
+      "topic": "DU-pairs coverage",
+      "prompt": "int f(int n) {\n  int r = 1;              // BB1\n  while (n > 1) {         // BB2: b1 = n > 1\n    if (n % 2 == 0) {     // BB3: b2 = n % 2 == 0\n      r = r * 2;          // BB4\n    }\n    n = n - 1;            // BB5\n  }\n  return r;               // BB6\n}\nEdges: 1->2, 2->3 (b1), 2->6 (!b1), 3->4 (b2), 3->5 (!b2), 4->5, 5->2.\n\nWhich DU pairs of r does the test n = 2 execute, and what is the DU-pairs coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(1, 4) and (4, 6): coverage 2/4 = 50%",
+          "correct": true,
+          "explanation": "n = 2: even -> r = 1 * 2 uses r1 (pair (1,4)), then n = 1, loop exits, return uses r4 (pair (4,6))."
+        },
+        {
+          "id": "b",
+          "text": "(1, 4), (4, 4), (4, 6): 3/4",
+          "correct": false,
+          "explanation": "(4,4) needs two even values of n during the loop, e.g. n = 4 (4 and 2)."
+        },
+        {
+          "id": "c",
+          "text": "(1, 6) only: 1/4",
+          "correct": false,
+          "explanation": "With n = 2 the loop body runs once and the if is taken."
+        },
+        {
+          "id": "d",
+          "text": "All four pairs: 100%",
+          "correct": false,
+          "explanation": "(1, 6) and (4, 4) are missing."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q06",
+      "topic": "Minimal DU-pairs suite",
+      "prompt": "int f(int n) {\n  int r = 1;              // BB1\n  while (n > 1) {         // BB2: b1 = n > 1\n    if (n % 2 == 0) {     // BB3: b2 = n % 2 == 0\n      r = r * 2;          // BB4\n    }\n    n = n - 1;            // BB5\n  }\n  return r;               // BB6\n}\nEdges: 1->2, 2->3 (b1), 2->6 (!b1), 3->4 (b2), 3->5 (!b2), 4->5, 5->2.\n\nWhich are minimal test suites that reach 100% DU-pairs coverage for r?",
+      "options": [
+        {
+          "id": "a",
+          "text": "{n = 1, n = 4}",
+          "correct": true,
+          "explanation": "n = 1 covers (1,6). n = 4: 4 even (1,4), 3 odd, 2 even (4,4), exit (4,6)."
+        },
+        {
+          "id": "b",
+          "text": "{n = 0, n = 5}",
+          "correct": true,
+          "explanation": "n = 0 covers (1,6). n = 5: 5 odd, 4 even (1,4), 3 odd, 2 even (4,4), exit (4,6)."
+        },
+        {
+          "id": "c",
+          "text": "{n = 1, n = 3}",
+          "correct": false,
+          "explanation": "n = 3: 3 odd, 2 even (1,4), exit (4,6). Only one even value, so (4,4) is missing."
+        },
+        {
+          "id": "d",
+          "text": "{n = 4}",
+          "correct": false,
+          "explanation": "(1, 6) needs a run where the loop never doubles r."
+        },
+        {
+          "id": "e",
+          "text": "{n = 1, n = 2, n = 4}",
+          "correct": false,
+          "explanation": "Reaches 100%, but n = 2 is redundant, so it is not minimal."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q07",
+      "topic": "Instrumentation",
+      "prompt": "int f(int n) {\n  int r = 1;              // BB1\n  while (n > 1) {         // BB2: b1 = n > 1\n    if (n % 2 == 0) {     // BB3: b2 = n % 2 == 0\n      r = r * 2;          // BB4\n    }\n    n = n - 1;            // BB5\n  }\n  return r;               // BB6\n}\nEdges: 1->2, 2->3 (b1), 2->6 (!b1), 3->4 (b2), 3->5 (!b2), 4->5, 5->2.\n\nThe code is instrumented like in the lecture:\n  BB1: r = 1;        defCover['r'] = 1;\n  BB4: useCover['r', defCover['r'], 4]++;  r = r * 2;  defCover['r'] = 4;\n  BB6: useCover['r', defCover['r'], 6]++;  return r;\nWhat is the state after running n = 4 on fresh maps?",
+      "options": [
+        {
+          "id": "a",
+          "text": "defCover['r'] = 4",
+          "correct": true,
+          "explanation": "The last definition executed was in BB4 (n = 2)."
+        },
+        {
+          "id": "b",
+          "text": "useCover['r', 1, 4] = 1",
+          "correct": true,
+          "explanation": "First doubling (n = 4) uses the definition from BB1."
+        },
+        {
+          "id": "c",
+          "text": "useCover['r', 4, 4] = 1",
+          "correct": true,
+          "explanation": "Second doubling (n = 2) uses the definition from BB4."
+        },
+        {
+          "id": "d",
+          "text": "useCover['r', 4, 6] = 1",
+          "correct": true,
+          "explanation": "The return uses the definition from BB4."
+        },
+        {
+          "id": "e",
+          "text": "useCover['r', 1, 6] = 1",
+          "correct": false,
+          "explanation": "r1 was already overwritten when the return executed; this entry stays 0."
+        }
+      ],
+      "difficulty": "hard",
+      "explanation": "In the use block, the increment happens before the new definition is recorded, so BB4's use is attributed to the previous definition.",
+      "source": {
+        "ref": "exam23"
+      },
+      "tags": [
+        "exam-style",
+        "calculation"
+      ]
+    },
+    {
+      "id": "q08",
+      "topic": "DU pairs lecture example",
+      "prompt": "int foo(boolean a, boolean b) {\n  int x = 1; int y = 1;          // BB1\n  if (a)                         // BB2\n    x = 0;                       // BB3\n  else\n    y = 0;                       // BB4\n  if (b)                         // BB5\n    return 5 / x;                // BB6\n  else\n    return 5 / y;                // BB7\n}\n\nThe tests (a = T, b = F) and (a = F, b = T) are run. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The DU pairs are x: (1,6), (3,6) and y: (1,7), (4,7)",
+          "correct": true,
+          "explanation": "From Reach(6) = Reach(7) = {x1, x3, y1, y4}."
+        },
+        {
+          "id": "b",
+          "text": "The tests execute (1,7) and (1,6): DU-pairs coverage 2/4 = 50%",
+          "correct": true,
+          "explanation": "(T, F): x is redefined, but y = 1 is used in BB7. (F, T): y is redefined, but x = 1 is used in BB6."
+        },
+        {
+          "id": "c",
+          "text": "The tests reach 100% branch coverage",
+          "correct": true,
+          "explanation": "Both ifs go both ways."
+        },
+        {
+          "id": "d",
+          "text": "100% DU-pairs coverage here needs the paths that hit the division-by-zero bugs",
+          "correct": true,
+          "explanation": "(3,6) needs a = b = true (5/0) and (4,7) needs a = b = false. In this example DU-pairs coverage equals path coverage."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec5"
+      },
+      "tags": [
+        "lecture-example"
+      ]
+    },
+    {
+      "id": "q09",
+      "topic": "Infeasible DU pairs",
+      "prompt": "int g(int x, boolean flag) {\n  int d = 0;           // BB1\n  if (flag)            // BB2\n    d = 5;             // BB3\n  if (!flag)           // BB4\n    x = x + d;         // BB5\n  return x;            // BB6\n}\n\nThe analysis reports the DU pairs (1, 5) and (3, 5) for d. Which statements are true?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(3, 5) cannot be executed by any input",
+          "correct": true,
+          "explanation": "Reaching BB3 needs flag = true; reaching BB5 needs flag = false, and flag does not change."
+        },
+        {
+          "id": "b",
+          "text": "The highest reachable DU-pairs coverage for d is 50%",
+          "correct": true,
+          "explanation": "Only (1, 5) is feasible."
+        },
+        {
+          "id": "c",
+          "text": "The analysis reports (3, 5) because it over-approximates: it ignores that both conditions depend on the same value",
+          "correct": true,
+          "explanation": "Reaching definitions is path-insensitive; it considers every CFG path, feasible or not."
+        },
+        {
+          "id": "d",
+          "text": "The reaching-definitions analysis is wrong and should be fixed to never report such pairs",
+          "correct": false,
+          "explanation": "Over-approximation is by design: deciding feasibility exactly is impossible in general (it would need arithmetic and aliasing reasoning)."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q10",
+      "topic": "DU-pairs vs branch coverage",
+      "prompt": "Which statements hold in general?",
+      "options": [
+        {
+          "id": "a",
+          "text": "100% branch coverage does not imply 100% DU-pairs coverage",
+          "correct": true,
+          "explanation": "foo(a, b): 2 tests give 100% branch but only 50% DU-pairs coverage."
+        },
+        {
+          "id": "b",
+          "text": "100% DU-pairs coverage does not imply 100% branch coverage",
+          "correct": true,
+          "explanation": "Example: 'int x = 0; if (b) { } return x;' has one DU pair (def of x, return), covered by any single test, but one test only takes one branch."
+        },
+        {
+          "id": "c",
+          "text": "Data-flow coverage replaces control-flow coverage",
+          "correct": false,
+          "explanation": "It complements it; e.g. choose tests that maximise both branch and DU-pairs coverage."
+        },
+        {
+          "id": "d",
+          "text": "Complete DU-pairs coverage may require more than one loop iteration",
+          "correct": true,
+          "explanation": "Pairs like (8,8) or (4,4) (def and use in the loop body) need at least two iterations."
+        }
+      ],
+      "difficulty": "hard",
+      "source": {
+        "ref": "lec5"
+      },
+      "tags": [
+        "theory"
+      ]
+    },
+    {
+      "id": "q11",
+      "topic": "Definition-clear paths",
+      "prompt": "Which statements about definition-clear paths and DU pairs are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A definition-clear path for v starts at a definition of v, ends at a use of v, and has no other definition of v in between",
+          "correct": true,
+          "explanation": "The end node may also define v, as long as the assignment happens after the use (like r = r * 2)."
+        },
+        {
+          "id": "b",
+          "text": "A definition-clear path must go from entry to exit",
+          "correct": false,
+          "explanation": "Unlike the paths of path coverage, these can start and end anywhere."
+        },
+        {
+          "id": "c",
+          "text": "A DU pair (d, u) exists if there is a definition-clear path from d to u",
+          "correct": true,
+          "explanation": "That is the definition."
+        },
+        {
+          "id": "d",
+          "text": "A use can be in a condition, a computation or an output",
+          "correct": true,
+          "explanation": "Any read of the variable is a use."
+        },
+        {
+          "id": "e",
+          "text": "Only local variables can have definitions",
+          "correct": false,
+          "explanation": "Formal parameters, object fields and array elements can also be defined."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "lec5"
+      }
+    },
+    {
+      "id": "q12",
+      "topic": "DU-pair anomalies",
+      "prompt": "int cuttings(int months) {\n  int young = 0; int adult = 3; int m = 0; int grown;\n  while (m < months) {\n    grown = young + adult;\n    young = adult;\n    m = m + 1;\n  }\n  return young;\n}\ngrown has no DU pairs. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is a definition without a use, a DU anomaly that points to a bug",
+          "correct": true,
+          "explanation": "grown is computed but never used. The intent was probably 'young = adult; adult = grown;' so adults grow."
+        },
+        {
+          "id": "b",
+          "text": "Nothing: variables without DU pairs are always fine",
+          "correct": false,
+          "explanation": "Double definitions without a use and definitions followed by termination without a use are anomalies worth investigating."
+        },
+        {
+          "id": "c",
+          "text": "A test with months = 0 and one with months = 2 might still pass despite the bug",
+          "correct": true,
+          "explanation": "For 0 and 2 months the buggy code happens to return the right counts (0 and 3), so tests can pass while DU-pairs coverage of the other variables is 100%."
+        },
+        {
+          "id": "d",
+          "text": "DU-pairs coverage counts grown as 0/0 and therefore fails",
+          "correct": false,
+          "explanation": "With no DU pairs grown simply contributes nothing; the anomaly must be spotted separately."
+        }
+      ],
+      "difficulty": "medium",
+      "source": {
+        "ref": "ue6"
+      },
+      "tags": [
+        "exam-style"
+      ]
+    },
+    {
+      "id": "q13",
+      "topic": "Why data-flow coverage",
+      "prompt": "What motivates data-flow coverage?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Covering all paths is infeasible (exponentially many, loops), so focus on paths where a computation in one place affects a computation in another",
+          "correct": true,
+          "explanation": "That is the lecture's motivation."
+        },
+        {
+          "id": "b",
+          "text": "It is cheaper than branch coverage",
+          "correct": false,
+          "explanation": "It needs a static analysis and often more tests."
+        },
+        {
+          "id": "c",
+          "text": "All DU pairs it reports are guaranteed to be feasible",
+          "correct": false,
+          "explanation": "The static analysis over-approximates, so some pairs may be infeasible."
+        },
+        {
+          "id": "d",
+          "text": "High coverage means code is well tested",
+          "correct": false,
+          "explanation": "High coverage does not imply good tests, but low coverage does imply poor testing."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec5"
+      }
+    },
+    {
+      "id": "q14",
+      "topic": "Reaching definitions formula",
+      "prompt": "In the reaching-definitions algorithm, which formulas are correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reach(n) = union of ReachOut(m) over all predecessors m of n",
+          "correct": true,
+          "explanation": "Definitions flow in from predecessors."
+        },
+        {
+          "id": "b",
+          "text": "ReachOut(n) = (Reach(n) \\ kill(n)) ∪ gen(n)",
+          "correct": true,
+          "explanation": "Remove definitions of the same variable that n overwrites, add n's own."
+        },
+        {
+          "id": "c",
+          "text": "kill(n) contains all definitions of v in other blocks if n defines v",
+          "correct": true,
+          "explanation": "kill(n) = {v_m | n defines v and m ≠ n}."
+        },
+        {
+          "id": "d",
+          "text": "The algorithm stops after one pass over all nodes",
+          "correct": false,
+          "explanation": "It is a fixpoint iteration: nodes are re-processed whenever a predecessor's ReachOut changes."
+        }
+      ],
+      "difficulty": "easy",
+      "source": {
+        "ref": "lec5"
+      }
+    }
+  ]
+}
